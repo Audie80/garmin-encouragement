@@ -1,10 +1,10 @@
 <!--
 Sync Impact Report:
-- Version change: unversioned scaffold -> 1.0.0
-- Modified principles: none; initial principles established
-- Added sections: Core Principles, Additional Constraints, Development Workflow, Governance
+- Version change: 1.0.0 -> 1.1.0
+- Modified principles: none
+- Added sections: Connect IQ Platform Compliance principle
 - Removed sections: none
-- Deferred: TODO(RATIFICATION_DATE): confirm the original adoption date
+- Deferred: none
 -->
 
 # Garmin Encouragement Constitution
@@ -38,6 +38,13 @@ Configuration and abstractions MUST be justified by present needs rather than hy
 future requirements. Public behavior and project conventions MUST remain documented closely
 to the relevant implementation.
 
+### VI. Garmin Connect IQ Platform Compliance
+The application MUST be implemented and maintained as a Garmin bike-computer widget in
+accordance with the Connect IQ platform recommendations and supported APIs. Development MUST
+target compatible devices, use supported SDK capabilities, respect platform memory and runtime
+constraints, and remain suitable for Garmin app submission. Platform guidance is authoritative
+at https://developer.garmin.com/connect-iq/overview/.
+
 ## Additional Constraints
 
 - Secrets and credentials MUST remain outside source control and MUST be loaded through the
@@ -47,6 +54,8 @@ to the relevant implementation.
 - Product calculations MUST be deterministic from available inputs or MUST clearly communicate
   uncertainty. Data refresh and synchronization behavior MUST preserve or explain existing
   user data.
+- Widget behavior MUST use only supported Connect IQ interfaces for the declared device and SDK
+  range, and it MUST avoid assumptions that are not guaranteed across supported devices.
 
 ## Development Workflow
 
@@ -75,4 +84,4 @@ Compliance MUST be reviewed for every specification and implementation change. R
 identify exceptions explicitly and provide a documented migration or remediation plan before
 approval.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 1.1.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
