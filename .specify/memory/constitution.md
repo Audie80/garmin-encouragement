@@ -1,50 +1,78 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: unversioned scaffold -> 1.0.0
+- Modified principles: none; initial principles established
+- Added sections: Core Principles, Additional Constraints, Development Workflow, Governance
+- Removed sections: none
+- Deferred: TODO(RATIFICATION_DATE): confirm the original adoption date
+-->
+
+# Garmin Encouragement Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. User-Centered Encouragement
+Features MUST produce supportive, accurate, and actionable encouragement grounded in the
+user's Garmin activity data. The product MUST NOT invent performance, health, or goal data,
+and it MUST avoid shaming, fear-based framing, or claims that imply medical authority.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Privacy and Data Minimization
+Garmin activity data and derived personal insights MUST be collected only when required for
+a stated feature. Production and test systems MUST minimize identifiers, restrict access, and
+avoid storing credentials or sensitive payloads. Logs MUST NOT include tokens, secrets, or
+unnecessary personal activity records.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Correctness and Testable Behavior (NON-NEGOTIABLE)
+Behavioral changes MUST have focused automated tests that cover the affected success path and
+relevant failure or edge conditions. Tests MUST fail before fixes when reproducing a defect.
+Pull requests MUST pass the applicable test and lint suite before merge.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Reliable and Accessible Integration
+Garmin API and product integrations MUST handle unavailable services, rate limits, invalid
+responses, and stale or partial data explicitly. User-facing output MUST remain readable and
+usable across the supported interfaces, with clear loading, empty, and error states.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simplicity and Maintainability
+Implementation MUST prefer the smallest solution that fully satisfies the requirement.
+Configuration and abstractions MUST be justified by present needs rather than hypothetical
+future requirements. Public behavior and project conventions MUST remain documented closely
+to the relevant implementation.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Secrets and credentials MUST remain outside source control and MUST be loaded through the
+  project's supported configuration mechanism.
+- Dependency changes MUST be necessary for a requirement or security issue and MUST not be
+  introduced solely to duplicate existing capabilities.
+- Product calculations MUST be deterministic from available inputs or MUST clearly communicate
+  uncertainty. Data refresh and synchronization behavior MUST preserve or explain existing
+  user data.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Work MUST begin from a written feature specification or defect statement that defines scope,
+  acceptance criteria, and verification expectations.
+- Plans and implementation tasks MUST identify affected code, test coverage, data handling, and
+  integration risks before substantial work begins.
+- Changes MUST preserve established user behavior unless the specification explicitly defines
+  and communicates a behavior change.
+- Code review MUST verify constitutional compliance, including privacy, test coverage,
+  accessibility, and unnecessary complexity.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes informal project conventions. Project specifications, plans, and
+tasks MUST be consistent with it. Ambiguities MUST be resolved by the least complex
+interpretation that preserves the Core Principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendments require a documented rationale, a version update, an amended review of this
+document, and an update to the Sync Impact Report. Amendments that redefine or remove a
+principle or materially change governance require a MAJOR bump. New principles or materially
+expanded sections require a MINOR bump. Wording, clarification, and non-semantic corrections
+require a PATCH bump.
+
+Compliance MUST be reviewed for every specification and implementation change. Reviewers MUST
+identify exceptions explicitly and provide a documented migration or remediation plan before
+approval.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
