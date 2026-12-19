@@ -10,7 +10,7 @@ The plan is feasibility-gated: the public Connect IQ documentation available dur
 
 ## Technical Context
 
-**Language/Version**: Monkey C with the project Connect IQ SDK; exact SDK baseline is NEEDS CLARIFICATION until the SDK spike
+**Language/Version**: Monkey C with Connect IQ SDK 9.3.1
 
 **Primary Dependencies**: Connect IQ supported APIs plus a bundled model/inference runtime; runtime format and available SDK integration are NEEDS CLARIFICATION
 
@@ -18,7 +18,7 @@ The plan is feasibility-gated: the public Connect IQ documentation available dur
 
 **Testing**: Connect IQ simulator and on-device tests for lifecycle, model load, inference, output validation, and resource limits; exact project test harness is NEEDS CLARIFICATION
 
-**Target Platform**: Compatible Garmin bike-computer widgets; supported device IDs and minimum SDK/API level are NEEDS CLARIFICATION
+**Target Platform**: Garmin Edge Explore (hardware part number 010-02029-00), Connect IQ device ID `edgeexplore`, API level 3.1 / Connect IQ 3.1.3
 
 **Project Type**: Garmin Connect IQ widget with no external inference service
 
