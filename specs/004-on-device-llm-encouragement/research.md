@@ -65,4 +65,14 @@
 - Installed `libusb-1.0-0`, required by the simulator executable.
 - From the repository root, the SDK compiler reports `Connect IQ Compiler version: 9.3.1`.
 - `ldd` reports no unresolved shared-library dependencies for the simulator executable.
-- The SDK's `bin` directory is not on `PATH`; invoke `monkeyc` and `connectiq` by absolute path or add that `bin` directory to the shell `PATH`.
+- The SDK's `bin` directory is added to the user's Bash `PATH` in `~/.bashrc`; `monkeyc` and `connectiq` resolve in an interactive shell.
+
+## T004 SDK Baseline and Supported Target Device
+
+**SDK baseline**: Connect IQ 9.3.1, installed from the official Linux SDK package on 2026-12-19. Compiler verification from the repository root returned `Connect IQ Compiler version: 9.3.1`.
+
+**Supported target**: Garmin Edge Explore (2018 generation), hardware part number `010-02029-00`, Connect IQ device ID `edgeexplore`, API level 3.1 / Connect IQ version 3.1.3.
+
+**Verification**: After the project owner installed the API level 3.1 device pack using SDK Manager, the SDK profile became available at `~/.Garmin/ConnectIQ/Devices/edgeexplore`. Its `compiler.json` identifies display name `Edge® Explore`, device ID `edgeexplore`, hardware part number `010-02029-00`, device group `API level 3.1`, and Connect IQ version `3.1.3`. The widget memory limit reported by the profile is 1,048,576 bytes.
+
+The target device matrix is pinned to this Edge Explore profile. T005 must still establish whether Connect IQ supports the required bundled model packaging and local inference on this device before implementation proceeds.
