@@ -66,15 +66,23 @@ specs/004-on-device-llm-encouragement/
 
 ```text
 manifest.xml
+monkey.jungle
 src/
+├── EncouragementApp.mc
 ├── EncouragementCatalog.mc
 ├── EncouragementValidator.mc
 ├── EffortContext.mc
 └── Widget.mc
 
 resources/
-├── resources.xml
-└── phrase-catalog.json
+├── drawables/
+│   ├── drawables.xml
+│   └── launcher_icon.svg
+├── jsonData/
+│   ├── jsonResources.xml
+│   └── phrase-catalog.json
+└── strings/
+    └── strings.xml
 
 tests/
 ├── unit/
@@ -82,4 +90,4 @@ tests/
 └── contract/
 ```
 
-**Structure Decision**: Keep the small widget source tree. Replace the empty model module with a catalog selector; keep validation, effort-context, and widget boundaries. Declare a read-only `jsonData` resource in `resources/resources.xml` and package the phrase catalog in `resources/phrase-catalog.json`. Do not add a server, remote inference client, or persistent personal-data storage.
+**Structure Decision**: Keep the small widget source tree. Replace the empty model module with a catalog selector; keep validation, effort-context, and widget boundaries. Use the SDK project descriptor `monkey.jungle`, declare the manifest entry point, and register the read-only `jsonData` resource in `resources/jsonData/jsonResources.xml`; store the phrase catalog in `resources/jsonData/phrase-catalog.json`. Do not add a server, remote inference client, or persistent personal-data storage.

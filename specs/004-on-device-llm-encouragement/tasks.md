@@ -24,9 +24,9 @@
 - [X] T005 Determine whether the official SDK supports bundled model assets and local inference, and record the findings in `specs/004-on-device-llm-encouragement/research.md`
 - [X] T006 Replace the unsupported LLM scope with the offline phrase-catalog scope in `specs/004-on-device-llm-encouragement/spec.md`, `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/phrase-catalog.md`, and `checklists/requirements.md`
 - [X] T007 Replace the empty model module with the catalog module in `src/EncouragementCatalog.mc`
-- [ ] T008 Create the Connect IQ app manifest in `manifest.xml` and declare the packaged JSON resource in `resources/resources.xml`
-- [ ] T009 Author and review actual phrase text (not just the schema) in `resources/phrase-catalog.json`, covering each included language/context pair and checking every entry against FR-007 and `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, `PhraseEntry.language`, `PhraseEntry.context`, and `PhraseEntry.text`; document catalog language/context coverage in `specs/004-on-device-llm-encouragement/quickstart.md`
-- [ ] T010 Build and install the app with its catalog resource on the Edge Explore simulator and physical device, when available, and verify resource loading in `tests/integration/test_phrase_catalog_load.mc`
+- [X] T008 Create the Connect IQ project descriptor in `monkey.jungle`, target manifest in `manifest.xml`, minimal app entry in `src/EncouragementApp.mc`, required name/icon resources, and JSON resource declaration in `resources/jsonData/jsonResources.xml`
+- [ ] T009 Author and review actual phrase text (not just the schema) in `resources/jsonData/phrase-catalog.json`, covering each included language/context pair and checking every entry against FR-007 and `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, `PhraseEntry.language`, `PhraseEntry.context`, and `PhraseEntry.text`; document catalog language/context coverage in `specs/004-on-device-llm-encouragement/quickstart.md`
+- [ ] T010 Build and package the app for the Edge Explore simulator and verify the manifest and static catalog resource are included in `tests/integration/test_phrase_catalog_package.mc`
 
 **Checkpoint**: The supported target can load the packaged phrase catalog without an inference runtime.
 
