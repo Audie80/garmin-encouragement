@@ -1,50 +1,51 @@
 # Phase 0 Research
 
-## Decision: Feasibility spike before implementation
+## Decision: Use a packaged offline phrase catalog
 
-**Decision**: Implement only after a focused on-device feasibility spike proves that Connect IQ supports bundled model assets and local inference on the declared devices.
+**Decision**: Keep the Garmin Edge Explore target and replace on-device LLM generation with a curated catalog of prewritten phrases packaged as static local resources.
 
 **Rationale**:
-- The specification requires generation to run on the bike computer with no internet or paid service.
-- Garmin's public Connect IQ overview establishes supported app APIs and SDK tooling but does not document a general on-device language-model/runtime API.
-- A remote model or paired-phone inference would violate FR-002 and FR-011.
-- Static or templated phrases would not satisfy FR-001's local small-language-model requirement.
+- The target runs Connect IQ API level 3.1 / Connect IQ 3.1.3, and the official SDK 9.3.1 does not document an on-device LLM inference runtime.
+- The Connect IQ resource compiler supports static resources, including `jsonData`, and the target profile exposes `Application.loadResource()`.
+- A packaged phrase catalog satisfies offline operation and uses supported platform capabilities without requiring custom, unverified model inference.
+- The user selected this alternative after reviewing the feasibility finding.
 
 **Alternatives considered**:
-- Remote inference service: rejected because it requires network/service access and transmits or exposes activity context.
-- Paired-phone generation: rejected because locality means the bike computer and because assumptions and no-phone operation are not allowed.
-- Prewritten phrase rotation: rejected because it does not perform local model generation.
-- Hybrid pre-generation at build time: rejected because it is not context-sensitive generation at request time.
+- Custom Monkey C LLM inference: not validated, and not justified against the 1 MiB widget memory limit or target performance constraints.
+- Remote inference service: rejected because it requires network/service access and risks transmitting activity context.
+- Paired-phone generation: rejected because the selected target is the bike computer and local operation must not depend on a phone.
 
-## Unknown: Runtime and SDK support
+## Decision: Catalog organization and selection
 
-**Decision**: Treat as unresolved until the SDK spike.
+**Decision**: Store curated phrases as read-only entries indexed by language and eligible effort context. Select only an exact language/context match, applying the existing effort priority and refresh rules.
 
-**Rationale**: Connect IQ resource packaging may support bundled files, but official documentation reviewed does not show a supported LLM format, loader, or inference API.
+**Rationale**: Deterministic selection is lightweight, testable, and does not misrepresent phrase lookup as language-model generation. If a match is unavailable, the widget must remain unobtrusive rather than use an unrelated phrase.
 
-**Required spike evidence**:
-1. Exact SDK baseline and minimum device API level.
-2. Supported way to bundle model weights within an app package.
-3. Device/runtime API or officially supported library that executes local inference.
-4. Real memory, storage, startup, generation-time, and battery measurements.
-5. App-review acceptance for the resulting package.
+## Decision: Phrase validation
 
-## Decision: Architecture boundaries
+**Decision**: Review phrase content before packaging and validate structure, language, context, and display length before rendering.
 
-**Decision**: Separate generation lifecycle, effort-context selection, and output validation.
+**Rationale**: Curated phrases avoid untrusted model output, while runtime validation still protects against malformed, incompatible, or mismatched catalog entries.
 
-**Rationale**: This keeps unsupported model states isolated from the widget and allows deterministic testing of success and rejection paths.
+## T005 Connect IQ Model Runtime Feasibility
 
-## Decision: Validation-first behavior
+**Result**: No official, documented local ML/LLM inference runtime or model-loading API was found in the installed Connect IQ 9.3.1 SDK or its API documentation. This finding closed the original LLM feasibility gate and led to the user-approved offline catalog scope.
 
-**Decision**: Every phrase must pass configured-language, display-length, and prohibited-content checks before display.
+**What the SDK does support**:
+- The Connect IQ resource compiler supports static resources, including `jsonData`, which can store structured data in an application and load it on demand through `Application.loadResource()`.
+- The Edge Explore API 3.1 profile exposes JSON data resources and `Application.loadResource()`.
 
-**Rationale**: FR-006 and FR-007 require deterministic rejection of untrusted model output; model prompting alone cannot provide a reliable safety boundary.
+**What it does not establish for this target**:
+- The documented Toybox API namespaces contain no ML, neural-network, TensorFlow, ONNX, or LLM inference module.
+- `Application.DynamicResource` is documented only since API level 6.0.3; its documented resource types are images, audio, and persisted content. It is not available on the Edge Explore's API level 3.1 profile and is not a model inference API.
+- No Garmin-supported model format, model weights loader, inference execution API, or on-device LLM runtime was identified.
 
-**Alternatives considered**:
-- Display model output directly: rejected.
-- Retry without timeout or length limits: rejected because it risks blocking and resource exhaustion.
-- Safe remote fallback: rejected by the local-only requirement.
+**Decision**: Do not implement or claim on-device LLM generation. Implement a static local phrase catalog and deterministic selector instead. Verify package size, memory use, and selection latency on the target device.
+
+**Official references**:
+- [Connect IQ Resources](https://developer.garmin.com/connect-iq/core-topics/resources/)
+- [Toybox.Application API](https://developer.garmin.com/connect-iq/api-docs/Toybox/Application.html)
+- [Toybox.Application.DynamicResource API](https://developer.garmin.com/connect-iq/api-docs/Toybox/Application/DynamicResource.html)
 
 ## References
 
@@ -75,4 +76,4 @@
 
 **Verification**: After the project owner installed the API level 3.1 device pack using SDK Manager, the SDK profile became available at `~/.Garmin/ConnectIQ/Devices/edgeexplore`. Its `compiler.json` identifies display name `Edge® Explore`, device ID `edgeexplore`, hardware part number `010-02029-00`, device group `API level 3.1`, and Connect IQ version `3.1.3`. The widget memory limit reported by the profile is 1,048,576 bytes.
 
-The target device matrix is pinned to this Edge Explore profile. T005 must still establish whether Connect IQ supports the required bundled model packaging and local inference on this device before implementation proceeds.
+The target device matrix remains pinned to this Edge Explore profile. The implementation uses supported static resources and must stay within the target package and widget memory limits.

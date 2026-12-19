@@ -2,55 +2,52 @@
 
 ## Prerequisites
 
-- Install and configure a supported Garmin Connect IQ SDK.
-- Confirm the SDK and declared devices support the selected local model runtime.
-- Install the application build on a compatible simulator and, after feasibility is approved, a physical supported bike computer.
-- Use no network connection for no-network validation.
-
-## Feasibility Check
-
-1. Build a minimal app package containing the candidate model artifact.
-2. Install it on a supported simulator and the narrowest supported physical device.
-3. Verify model discovery, load, generation, memory, storage, and timeout behavior.
-4. Record SDK/API, package size, peak memory, generation latency, and battery impact.
-5. Stop if the runtime is unsupported, incompatible, non-simulatable, or non-submittable.
+- Install and configure Connect IQ SDK 9.3.1 with the Edge Explore (`edgeexplore`) API 3.1 device profile.
+- Build the application with a packaged, read-only phrase catalog resource.
+- Install the application on the Edge Explore simulator and, when available, the physical target device.
+- Use no network connection for offline validation.
 
 ## Run Scenarios
 
-### Local generation
+### Context and language selection
 
-1. Set the bike-computer language and start an active cycling workout.
+1. Set the bike-computer language to a language represented in the phrase catalog and start an active cycling workout.
 2. Produce an eligible high-effort context.
-3. Request an encouragement.
-4. Confirm the response appears within 5 seconds, stays within display limits, and matches the configured language.
-5. Disconnect network access and repeat.
+3. Confirm a prewritten phrase matching the configured language and selected effort context appears within 2 seconds.
+4. If multiple effort signals are eligible, confirm the existing context priority is applied.
+5. Keep high effort continuously eligible and confirm the phrase refreshes no more than once per 60 seconds.
+6. Confirm the immediately preceding phrase is not repeated when another matching phrase is available.
 
-### 60-second refresh
+### Offline operation
 
-1. Keep high effort continuously eligible.
-2. Confirm one visible encouragement appears and refreshes no more than once per 60 seconds.
-3. End high effort and confirm the phrase clears or enters the unobtrusive idle state.
+1. Disconnect network access.
+2. Repeat a matching high-effort request.
+3. Confirm phrase selection succeeds without network traffic or a paid-service configuration.
 
-### Missing or incompatible model
+### Unsupported language or context
 
-1. Remove or replace the model resource with an incompatible artifact.
-2. Start the widget during high effort.
-3. Confirm no invalid text appears and normal workout information remains usable.
+1. Set a configured language that is not represented in the catalog, or trigger a context with no matching entry.
+2. Confirm no phrase in another language or unrelated context appears.
+3. Confirm normal workout information remains available.
 
-### Output rejection
+### Missing, incompatible, or invalid catalog
 
-Test empty, over-limit, wrong-language, and unsupported-claim responses. Confirm each result is rejected and never drawn.
+1. Remove the catalog resource, change its schema version, or provide an invalid test entry.
+2. Start the widget during eligible high effort.
+3. Confirm no invalid phrase appears and normal workout information remains usable.
 
-### Recovery
+Test empty, over-limit, wrong-language, and wrong-context entries. Confirm each entry is rejected before rendering.
 
-1. Start with model unavailable.
-2. Restore a valid model resource or recover runtime availability.
-3. Trigger a later eligible high-effort request.
-4. Confirm generation resumes and no stale phrase is presented as live.
+### Effort end
+
+1. Trigger an eligible phrase selection.
+2. End high effort before display.
+3. Confirm the pending phrase is canceled and no stale encouragement is presented.
 
 ## Expected Results
 
-- 100% of no-network runs remain local.
-- At least 95% of eligible requests complete with an accepted phrase within 5 seconds on supported devices.
-- 100% of accepted displayed phrases match language and display limits.
-- 100% of missing, incompatible, and unacceptable outputs remain hidden.
+- 100% of no-network runs select only from local resources.
+- At least 95% of eligible requests with matching catalog entries display an accepted phrase within 2 seconds.
+- 100% of displayed phrases match configured language, effort context, and display limits.
+- 100% of missing, incompatible, no-match, and invalid catalog scenarios keep unsuitable text hidden and preserve normal workout information.
+- Package and runtime resource use remain within the Edge Explore's supported limits.
