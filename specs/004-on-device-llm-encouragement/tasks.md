@@ -8,7 +8,7 @@
 
 **Purpose**: Establish the Connect IQ project and validation environment.
 
-- [ ] T001 Verify the official Connect IQ SDK is installed and usable from the repository root per `specs/004-on-device-llm-encouragement/quickstart.md`
+- [X] T001 Verify the official Connect IQ SDK is installed and usable from the repository root per `specs/004-on-device-llm-encouragement/quickstart.md`
 - [ ] T002 Create the feature source structure in `src/`, including `EncouragementModel.mc`, `EncouragementValidator.mc`, `EffortContext.mc`, and `Widget.mc`
 - [ ] T003 [P] Create the test structure in `tests/unit/`, `tests/integration/`, and `tests/contract/`
 - [ ] T004 [P] Pin the SDK baseline and supported bike-computer device matrix in `specs/004-on-device-llm-encouragement/research.md`
