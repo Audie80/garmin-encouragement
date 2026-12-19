@@ -1,0 +1,47 @@
+# Build outputs
+bin/
+build/
+dist/
+debug/
+release/
+target/
+*.class
+*.jar
+*.exe
+*.test
+*.o
+*.so
+*.a
+*.dll
+
+# Dependency and generated caches
+node_modules/
+vendor/
+.gradle/
+.Rproj.user/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.build/
+DerivedData/
+.swiftpm/
+
+# Secrets and environment files
+.env
+.env.*
+*.key
+*.crt
+*.tfvars
+*.tfstate*
+*.secret.yaml
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+*.log

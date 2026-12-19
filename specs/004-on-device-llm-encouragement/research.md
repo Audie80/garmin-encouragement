@@ -52,3 +52,17 @@
 - [Garmin Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
 - [Garmin Connect IQ Core Topics](https://developer.garmin.com/connect-iq/core-topics/)
 - [Garmin App Review Guidelines](https://developer.garmin.com/connect-iq/app-review-guidelines/)
+
+## T001 Verification Record
+
+**Checked**: 2026-12-19
+
+**Result**: Complete. The official Garmin Connect IQ SDK compiler and simulator dependencies are available from the repository environment.
+
+**Evidence**:
+- Installed SDK: Connect IQ 9.3.1 at `/home/audie/.Garmin/ConnectIQ/Sdks/connectiq-sdk-lin-9.3.1-2026-12-07-7ab200325`.
+- Installed OpenJDK 17 because the SDK compiler launcher requires `java`.
+- Installed `libusb-1.0-0`, required by the simulator executable.
+- From the repository root, the SDK compiler reports `Connect IQ Compiler version: 9.3.1`.
+- `ldd` reports no unresolved shared-library dependencies for the simulator executable.
+- The SDK's `bin` directory is not on `PATH`; invoke `monkeyc` and `connectiq` by absolute path or add that `bin` directory to the shell `PATH`.
