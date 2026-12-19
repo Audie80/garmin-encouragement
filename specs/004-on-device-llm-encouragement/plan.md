@@ -1,54 +1,52 @@
-# Implementation Plan: On-Device LLM Encouragement
+# Implementation Plan: Offline Contextual Encouragement
 
 **Branch**: `004-on-device-llm-encouragement` | **Date**: 2026-12-19 | **Spec**: [spec.md](./spec.md)
 
 ## Summary
 
-Add local, context-aware encouragement generation to the Garmin Connect IQ bike-computer widget. The implementation should bundle a small, compatible model and an inference/runtime adapter in the app package, use the existing effort-context priority, validate every generated phrase before display, and suppress all output if model loading or inference is unavailable.
+Add a local, context-aware phrase catalog to the Garmin Connect IQ widget. The app packages reviewed, prewritten encouragement phrases and selects a matching phrase using the current effort context and configured language. It performs no language-model inference and requires no network or paid service.
 
-The plan is feasibility-gated: the public Connect IQ documentation available during planning does not establish a supported on-device LLM API or native runtime. Implementation must begin with a Connect IQ SDK feasibility spike that proves model packaging, loading, inference, memory, and submission compatibility on the supported device matrix.
+The original LLM feasibility investigation is complete: the official Connect IQ SDK 9.3.1 does not document an on-device LLM runtime, while static JSON resources are supported on the target API profile. The implementation therefore uses the supported static-resource mechanism and verifies package, memory, and selection performance on the Edge Explore.
 
 ## Technical Context
 
 **Language/Version**: Monkey C with Connect IQ SDK 9.3.1
 
-**Primary Dependencies**: Connect IQ supported APIs plus a bundled model/inference runtime; runtime format and available SDK integration are NEEDS CLARIFICATION
+**Primary Dependencies**: Connect IQ supported APIs and static `jsonData` application resources; no inference runtime or external service
 
-**Storage**: Read-only bundled model package resource; no personal activity history or generated-phrase history is required
+**Storage**: Read-only packaged phrase catalog; no personal activity history or phrase history is persisted
 
-**Testing**: Connect IQ simulator and on-device tests for lifecycle, model load, inference, output validation, and resource limits; exact project test harness is NEEDS CLARIFICATION
+**Testing**: Connect IQ compiler, simulator, focused unit tests for selection/validation, and on-device checks for target resource constraints
 
 **Target Platform**: Garmin Edge Explore (hardware part number 010-02029-00), Connect IQ device ID `edgeexplore`, API level 3.1 / Connect IQ 3.1.3
 
-**Project Type**: Garmin Connect IQ widget with no external inference service
+**Project Type**: Garmin Connect IQ widget with a local phrase catalog
 
-**Performance Goals**: 95% of eligible requests produce an accepted phrase within 5 seconds; model state changes must not block the normal widget screen
+**Performance Goals**: At least 95% of eligible requests with a matching phrase display an accepted result within 2 seconds; selection must not block normal widget drawing
 
-**Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, 60-second refresh behavior, and graceful model failure
+**Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, configured language, contextual eligibility, and 60-second refresh behavior
 
-**Scale/Scope**: One local model, one generation adapter, effort-context input, and output-safety validation
+**Scale/Scope**: One packaged phrase catalog, one deterministic selector, effort-context input, and phrase validation before display
 
 ## Constitution Check
 
-*GATE: CONDITIONAL PASS before implementation; the platform-feasibility gate must pass before substantive code.*
+*GATE: PASS before implementation, subject to normal target-device verification.*
 
-- I. User-Centered Encouragement: Pass. Output remains supportive and is constrained to the existing effort context.
-- II. Privacy and Data Minimization: Pass. Generation can run entirely in-process; no effort, phrase, or personal payload leaves the device.
-- III. Correctness and Testable Behavior: Pass in plan. Success and failure paths require focused simulator and on-device tests.
-- IV. Reliable and Accessible Integration: Pass in plan. Missing/incompatible model and timeout states must have explicit fallbacks.
-- V. Simplicity and Maintainability: Pass in plan. One runtime adapter and one validator should be introduced; no remote service or speculative cache.
-- VI. Garmin Connect IQ Compliance: BLOCKED. Public SDK/API support for bundling and executing a small language model is not established.
-
-**Gate decision**: Do not implement inference until a device/SDK feasibility spike proves it uses supported Connect IQ capabilities or an officially supported extension. If unsupported, the feature scope must be amended to an alternative that does not falsely claim on-device LLM generation.
+- I. User-Centered Encouragement: Pass. Phrases are curated, context-matched, and constrained to supportive content.
+- II. Privacy and Data Minimization: Pass. The catalog is static; activity context remains local and is not persisted.
+- III. Correctness and Testable Behavior: Pass in plan. Focused tests cover selection, validation, no-match, and failure paths.
+- IV. Reliable and Accessible Integration: Pass. Missing, invalid, or unsupported catalog entries result in no phrase and leave the workout screen usable.
+- V. Simplicity and Maintainability: Pass. A static catalog and deterministic selector replace an unsupported inference dependency.
+- VI. Garmin Connect IQ Compliance: Pass in design. The target uses documented Connect IQ APIs and static JSON resources available at API level 3.1.
 
 ## Post-Design Constitution Re-check
 
-- User-centered output: Maintained. The model remains one generation source, with deterministic validation and no unsupported claims.
-- Privacy: Maintained. The design has no external service, payload transport, or personal-data persistence.
-- Testability: Maintained. Unit, integration, contract, simulator, and physical-device checks are identified.
-- Reliability: Maintained. Missing, incompatible, timeout, and rejected-output states remain explicit and non-blocking.
-- Simplicity: Maintained. The implementation boundaries are limited to model lifecycle, effort context, validation, and display.
-- Connect IQ compliance: **Blocked until feasibility proof**. The design must not proceed to substantive implementation without a supported runtime and device matrix.
+- User-centered output: Maintained through curated phrase review and context matching.
+- Privacy: Maintained; no remote service, transmission, or personal-data persistence.
+- Testability: Focused unit and device scenarios are specified.
+- Reliability: Missing, incompatible, invalid, and no-match states remain explicit and non-blocking.
+- Simplicity: No model runtime, inference adapter, or network client is introduced.
+- Connect IQ compliance: The implementation uses documented resource loading and is verified against the declared Edge Explore profile.
 
 ## Project Structure
 
@@ -67,11 +65,24 @@ specs/004-on-device-llm-encouragement/
 ### Source Code (repository root)
 
 ```text
+manifest.xml
+monkey.jungle
 src/
-├── EncouragementModel.mc
+├── EncouragementApp.mc
+├── EncouragementCatalog.mc
 ├── EncouragementValidator.mc
 ├── EffortContext.mc
 └── Widget.mc
+
+resources/
+├── drawables/
+│   ├── drawables.xml
+│   └── launcher_icon.svg
+├── jsonData/
+│   ├── jsonResources.xml
+│   └── phrase-catalog.json
+└── strings/
+    └── strings.xml
 
 tests/
 ├── unit/
@@ -79,10 +90,4 @@ tests/
 └── contract/
 ```
 
-**Structure Decision**: A small Connect IQ widget source tree is preferred. The feature should add a model lifecycle adapter and validator only; it should not introduce a server, remote inference client, or persistent personal-data storage.
-
-## Complexity Tracking
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| Connect IQ on-device LLM support is unconfirmed | The feature cannot be implemented safely or compliantly until runtime support is proven | A remote service violates the specification; a static phrase set is not LLM generation |
+**Structure Decision**: Keep the small widget source tree. Replace the empty model module with a catalog selector; keep validation, effort-context, and widget boundaries. Use the SDK project descriptor `monkey.jungle`, declare the manifest entry point, and register the read-only `jsonData` resource in `resources/jsonData/jsonResources.xml`; store the phrase catalog in `resources/jsonData/phrase-catalog.json`. Do not add a server, remote inference client, or persistent personal-data storage.

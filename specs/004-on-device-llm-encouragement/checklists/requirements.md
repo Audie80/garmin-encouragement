@@ -1,7 +1,8 @@
-# Specification Quality Checklist: On-Device LLM Encouragement
+# Specification Quality Checklist: Offline Contextual Encouragement
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-12-13
+**Updated**: 2026-12-19
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -31,4 +32,5 @@
 
 ## Notes
 
-- All checklist items passed after resolving where the local model runs.
+- The scope was revised after the SDK feasibility investigation: the Edge Explore is retained and the unsupported LLM requirement is replaced with a prewritten offline phrase catalog.
+- All checklist items pass for the revised scope.

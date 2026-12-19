@@ -1,15 +1,17 @@
-# Tasks: On-Device LLM Encouragement
+# Tasks: Offline Contextual Encouragement
 
 **Input**: Design documents from `/specs/004-on-device-llm-encouragement/`
 
-**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/generation-adapter.md](./contracts/generation-adapter.md), [quickstart.md](./quickstart.md)
+**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/phrase-catalog.md](./contracts/phrase-catalog.md), [quickstart.md](./quickstart.md)
+
+**Tests**: Focused automated tests are included as required by the project constitution.
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Establish the Connect IQ project and validation environment.
+**Purpose**: Establish the Connect IQ SDK baseline, source scaffold, and validation environment.
 
 - [X] T001 Verify the official Connect IQ SDK is installed and usable from the repository root per `specs/004-on-device-llm-encouragement/quickstart.md`
-- [X] T002 Create the feature source structure in `src/`, including `EncouragementModel.mc`, `EncouragementValidator.mc`, `EffortContext.mc`, and `Widget.mc`
+- [X] T002 Create the feature source structure in `src/`, including `EncouragementCatalog.mc`, `EncouragementValidator.mc`, `EffortContext.mc`, and `Widget.mc`
 - [X] T003 [P] Create the test structure in `tests/unit/`, `tests/integration/`, and `tests/contract/`
 - [X] T004 [P] Pin the SDK baseline and supported bike-computer target matrix in `specs/004-on-device-llm-encouragement/research.md`
 
@@ -17,105 +19,89 @@
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Prove the Connect IQ runtime can support local LLM generation before any story implementation.
+**Purpose**: Establish supported local resource packaging before implementing the user stories.
 
-**CRITICAL**: No substantive user-story implementation may begin until the feasibility gate passes.
+- [X] T005 Determine whether the official SDK supports bundled model assets and local inference, and record the findings in `specs/004-on-device-llm-encouragement/research.md`
+- [X] T006 Replace the unsupported LLM scope with the offline phrase-catalog scope in `specs/004-on-device-llm-encouragement/spec.md`, `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/phrase-catalog.md`, and `checklists/requirements.md`
+- [X] T007 Replace the empty model module with the catalog module in `src/EncouragementCatalog.mc`
+- [X] T008 Create the Connect IQ project descriptor in `monkey.jungle`, target manifest in `manifest.xml`, minimal app entry in `src/EncouragementApp.mc`, required name/icon resources, and JSON resource declaration in `resources/jsonData/jsonResources.xml`
+- [ ] T009 Author and review actual phrase text (not just the schema) in `resources/jsonData/phrase-catalog.json`, covering each included language/context pair and checking every entry against FR-007 and `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, `PhraseEntry.language`, `PhraseEntry.context`, and `PhraseEntry.text`; document catalog language/context coverage in `specs/004-on-device-llm-encouragement/quickstart.md`
+- [ ] T010 Build and package the app for the Edge Explore simulator and verify the manifest and static catalog resource are included in `tests/integration/test_phrase_catalog_package.mc`
 
-- [ ] T005 Confirm official SDK support for a bundled model artifact and local inference API, and record the evidence in `specs/004-on-device-llm-encouragement/research.md`
-- [ ] T006 Create a minimal model-package feasibility build in `src/` and the Connect IQ resource configuration
-- [ ] T007 Build and install the feasibility package on a supported simulator and narrowest supported physical bike computer
-- [ ] T008 Measure package size, peak memory, storage use, load latency, generation latency, battery impact, and 5-second deadline compliance; document results in `specs/004-on-device-llm-encouragement/research.md`
-- [ ] T009 Stop at this gate and report a specification change if the runtime is unsupported, incompatible, non-simulatable, or unsuitable for app submission
-- [ ] T010 [P] Implement the Local Language Model lifecycle fields, including `data-model.md` `LocalLanguageModel.status` and `LocalLanguageModel.formatVersion`, in `src/EncouragementModel.mc`
-- [ ] T011 [P] Implement effort eligibility fields and priority context for `data-model.md` `EffortContext.heartRateEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt` in `src/EffortContext.mc`
-- [ ] T012 [P] Implement the generation request fields from `data-model.md`, including `GenerationRequest.effortContext`, `GenerationRequest.language`, `GenerationRequest.displayLimit`, `GenerationRequest.startedAt`, and `GenerationRequest.requestId`, in `src/EncouragementModel.mc`
-- [ ] T013 [P] Implement untrusted-output types for `data-model.md` `GeneratedEncouragement.text`, `GeneratedEncouragement.normalizedText`, `GeneratedEncouragement.language`, `GeneratedEncouragement.validationResult`, and `GeneratedEncouragement.generatedAt` in `src/EncouragementValidator.mc`
-- [ ] T014 [P] Implement the lifecycle transitions for `data-model.md` `GenerationState.status`, `GenerationState.lastError`, `GenerationState.lastAttemptAt`, and `GenerationState.retryAllowedAt` in `src/EncouragementModel.mc`
-- [ ] T015 [P] Implement the internal Initialize, Generate, and Recover contract in `src/EncouragementModel.mc` according to `specs/004-on-device-llm-encouragement/contracts/generation-adapter.md`
-- [ ] T016 [P] Configure focused unit, integration, and contract test entry points in `tests/unit/`, `tests/integration/`, and `tests/contract/`
-
-**Checkpoint**: Platform feasibility is proven, and shared model, effort, validation, and adapter foundations are ready.
+**Checkpoint**: The supported target can load the packaged phrase catalog without an inference runtime.
 
 ---
 
-## Phase 3: User Story 1 - Generate Encouragement on the Bike Computer (Priority: P1) MVP
+## Phase 3: User Story 1 - Receive Contextual Encouragement Offline (Priority: P1) MVP
 
-**Goal**: Generate and display a short, contextual, language-matched encouragement locally with no network dependency.
+**Goal**: Select and display an accepted prewritten phrase for the current high-effort context and configured language, without network access.
 
-**Independent Test**: Disable network access, trigger an eligible high-effort context, and verify that a supported bike computer generates and displays an accepted local phrase within 5 seconds.
+**Independent Test**: Disable network access, trigger an eligible high-effort context, and verify that a matching local phrase appears within 2 seconds without interrupting workout information.
 
 ### Tests for User Story 1
 
-- [ ] T017 [P] [US1] Add an adapter contract test in `tests/contract/test_generation_adapter.mc` for Initialize, Generate, and Recover return states
-- [ ] T018 [P] [US1] Add a no-network integration test in `tests/integration/test_local_generation.mc` that verifies generation uses no external service
-- [ ] T019 [P] [US1] Add a unit test in `tests/unit/test_generation_context.mc` for effort priority and 5-second context behavior
-- [ ] T020 [P] [US1] Add a unit test in `tests/unit/test_generation_timing.mc` for 5-second request completion and high-effort cancellation
+- [ ] T011 [P] [US1] Add unit tests for catalog selection, context priority, configured language, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
+- [ ] T012 [P] [US1] Add an offline integration test for high-effort phrase selection in `tests/integration/test_local_phrase_selection.mc`
 
 ### Implementation for User Story 1
 
-- [ ] T021 [US1] Implement local model loading and generation in `src/EncouragementModel.mc` without network or paired-phone inference
-- [ ] T022 [US1] Wire current eligible effort context into local generation prompts in `src/EffortContext.mc` and `src/EncouragementModel.mc`
-- [ ] T023 [US1] Apply the configured bike-computer language and display limit to generation in `src/EncouragementModel.mc`
-- [ ] T024 [US1] Add accepted-phrase-only rendering and 60-second refresh behavior in `src/Widget.mc`
+- [ ] T013 [US1] Implement catalog loading and compatibility state in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, and `PhraseCatalog.status`
+- [ ] T014 [P] [US1] Implement eligible effort signals and priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.heartRateEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
+- [ ] T015 [US1] Implement exact language/context matching and selection requests in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseEntry.phraseId`, `PhraseEntry.language`, `PhraseEntry.context`, `PhraseEntry.text`, `SelectionRequest.requestId`, `SelectionRequest.effortContext`, `SelectionRequest.language`, `SelectionRequest.displayLimit`, and `SelectionRequest.startedAt`
+- [ ] T016 [US1] Implement accepted selected-phrase records in `src/EncouragementValidator.mc` for `data-model.md` `SelectedEncouragement.phraseId`, `SelectedEncouragement.text`, `SelectedEncouragement.language`, `SelectedEncouragement.context`, `SelectedEncouragement.validationResult`, and `SelectedEncouragement.selectedAt`
+- [ ] T017 [US1] Wire eligible selection, accepted-phrase rendering, 60-second refresh, and non-repeat behavior into `src/Widget.mc`
 
-**Checkpoint**: User Story 1 works independently with network disabled and produces only accepted local generation.
+**Checkpoint**: User Story 1 works independently with network disabled and renders only a matching, accepted phrase.
 
 ---
 
 ## Phase 4: User Story 2 - Use the Feature Without Usage Fees (Priority: P2)
 
-**Goal**: Ensure the bundled local model requires no subscription, per-request charge, or remote inference dependency.
+**Goal**: Ensure encouragement uses only packaged local phrases and requires no subscription, paid service, or network access.
 
-**Independent Test**: Review the bundle and operating behavior, then verify that generation succeeds offline without any paid-service configuration or network request.
+**Independent Test**: Review the package and feature behavior, then confirm phrase selection works offline without service configuration or a paid-service dependency.
 
 ### Tests for User Story 2
 
-- [ ] T025 [P] [US2] Add a contract test in `tests/contract/test_free_local_use.mc` proving no paid-service or subscription dependency is referenced
-- [ ] T026 [P] [US2] Add an offline integration test in `tests/integration/test_offline_generation.mc` that repeats local generation with network access disabled
+- [ ] T018 [P] [US2] Add a contract test for local-only, no-fee phrase selection in `tests/contract/test_local_phrase_catalog.mc`
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Package the candidate model as a read-only application resource using the supported Connect IQ resource mechanism
-- [ ] T028 [US2] Add local-generation and no-paid-service user-facing text to `src/Widget.mc` and the app resource files
-- [ ] T029 [US2] Audit `src/` and app resources for remote inference URLs, credentials, and external activity-data transmission
+- [ ] T019 [US2] Add user-facing text explaining that encouragement uses prewritten offline phrases and requires no paid service in `resources/strings/strings.xml` and `src/Widget.mc`
+- [ ] T020 [US2] Audit `manifest.xml`, `resources/`, and `src/` for external-service references and personal activity-data transmission, and record the result in `specs/004-on-device-llm-encouragement/research.md`
 
-**Checkpoint**: User Story 2 works independently and demonstrates offline, no-fee local generation.
+**Checkpoint**: User Story 2 works independently and demonstrates offline, no-fee use.
 
 ---
 
-## Phase 5: User Story 3 - Continue Safely When Generation Is Unavailable (Priority: P3)
+## Phase 5: User Story 3 - Continue Safely When No Phrase Is Available (Priority: P3)
 
-**Goal**: Hide invalid or unsuitable model output and keep the widget usable when loading or generation fails.
+**Goal**: Suppress invalid, unavailable, or mismatched phrases while keeping workout information usable.
 
-**Independent Test**: Simulate missing, corrupt, incompatible, timeout, empty, over-limit, wrong-language, and unsuitable model results, then verify no invalid text is displayed and the widget recovers.
+**Independent Test**: Simulate an unavailable or incompatible catalog, unsupported language, no matching entry, malformed text, and effort ending before display; verify no unsuitable phrase appears.
 
 ### Tests for User Story 3
 
-- [ ] T030 [P] [US3] Add validator unit tests in `tests/unit/test_encouragement_validator.mc` for `data-model.md` `GeneratedEncouragement.validationResult` rejection values
-- [ ] T031 [P] [US3] Add missing-model and incompatible-model tests in `tests/unit/test_model_state.mc` for `data-model.md` `LocalLanguageModel.status`
-- [ ] T032 [P] [US3] Add timeout and effort-end cancellation tests in `tests/integration/test_generation_failure.mc`
-- [ ] T033 [P] [US3] Add recovery tests in `tests/integration/test_generation_recovery.mc` for `data-model.md` `GenerationState.status`
+- [ ] T021 [P] [US3] Add unit tests for missing, incompatible, malformed, wrong-language, wrong-context, empty, and over-limit entries in `tests/unit/test_phrase_failures.mc`
+- [ ] T022 [P] [US3] Add integration tests for no-match, effort-end cancellation, and recovery on a later valid request in `tests/integration/test_phrase_recovery.mc`
 
 ### Implementation for User Story 3
 
-- [ ] T034 [US3] Implement deterministic language, display-length, and prohibited-content validation in `src/EncouragementValidator.mc`
-- [ ] T035 [US3] Implement missing, corrupt, incompatible, unavailable, timeout, and rejected-output handling in `src/EncouragementModel.mc`
-- [ ] T036 [US3] Implement unobtrusive fallback and preserve normal workout rendering in `src/Widget.mc`
-- [ ] T037 [US3] Implement cooldown and recovery retries for `data-model.md` `GenerationState.retryAllowedAt` in `src/EncouragementModel.mc`
+- [ ] T023 [US3] Implement selection failure and recovery transitions in `src/EncouragementCatalog.mc` for `data-model.md` `SelectionState.status`, `SelectionState.lastError`, `SelectionState.lastAttemptAt`, and `SelectionState.previousPhraseId`
+- [ ] T024 [US3] Reject malformed, empty, over-limit, wrong-language, wrong-context, and unsuitable entries in `src/EncouragementValidator.mc`, and suppress unavailable or stale phrases in `src/Widget.mc`
 
-**Checkpoint**: All user stories are independently testable, and invalid or unavailable generation never reaches the display.
+**Checkpoint**: User Story 3 leaves invalid and unavailable phrases hidden without blocking normal workout information.
 
 ---
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-**Purpose**: Complete final resource, performance, documentation, and submission checks.
+**Purpose**: Complete target-resource verification and validate the feature against its documented requirements.
 
-- [ ] T038 [P] Add model lifecycle, privacy, and failure-state documentation to `specs/004-on-device-llm-encouragement/quickstart.md`
-- [ ] T039 [P] Add a device matrix and measured resource budget to `specs/004-on-device-llm-encouragement/research.md`
-- [ ] T040 Run the complete quickstart validation scenarios in `specs/004-on-device-llm-encouragement/quickstart.md`
-- [ ] T041 Run all applicable Connect IQ build, lint, unit, integration, contract, simulator, and physical-device checks
-- [ ] T042 Review the final implementation against `specs/004-on-device-llm-encouragement/spec.md` and `.specify/memory/constitution.md`
+- [ ] T025 [P] Record measured package size, peak memory, and selection latency for the Edge Explore in `specs/004-on-device-llm-encouragement/research.md`
+- [ ] T026 [P] Finalize target-specific build and validation steps in `specs/004-on-device-llm-encouragement/quickstart.md`
+- [ ] T027 Run all quickstart scenarios and applicable Connect IQ build, unit, integration, contract, simulator, and physical-device checks described in `specs/004-on-device-llm-encouragement/quickstart.md`
+- [ ] T028 Review the implementation against `specs/004-on-device-llm-encouragement/spec.md`, `plan.md`, and `.specify/memory/constitution.md`
 
 ---
 
@@ -123,42 +109,37 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies; can start immediately.
-- **Foundational (Phase 2)**: Depends on Setup completion and contains the mandatory Connect IQ feasibility gate.
-- **User Stories (Phase 3+)**: Depend on the feasibility gate and foundational implementation.
-- **Polish (Phase 6)**: Depends on all selected user stories being complete.
+- **Setup (Phase 1)**: Complete; no dependencies.
+- **Foundational (Phase 2)**: Depends on Setup. The LLM feasibility result and scope revision are complete; catalog packaging tasks T008-T010 block user-story implementation.
+- **User Stories (Phase 3+)**: Depend on the packaged catalog and successful resource-load verification in T008-T010.
+- **Polish (Phase 6)**: Depends on the selected user stories being complete.
 
 ### User Story Dependencies
 
 - **User Story 1 (P1)**: Starts after Phase 2; no dependency on User Stories 2 or 3.
-- **User Story 2 (P2)**: Starts after the local adapter and bundle mechanism are established in Phase 2.
-- **User Story 3 (P3)**: Starts after the model lifecycle and validator foundations are established in Phase 2.
+- **User Story 2 (P2)**: Starts after Phase 2; its manifest/resource audit and user-facing disclosure must remain consistent with the local-only implementation.
+- **User Story 3 (P3)**: Starts after Phase 2; failure handling builds on the catalog and validator from User Story 1.
 
 ### Within Each User Story
 
-- Tests must be written and verified to fail before implementation.
-- Contract and state models precede services and rendering.
-- Core generation precedes widget integration.
-- Recovery and fallback depend on the lifecycle and validator foundations.
+- Tests are written and run before their corresponding implementation.
+- Catalog loading and effort-context data precede phrase selection.
+- Phrase validation precedes widget rendering.
+- Tasks touching `src/Widget.mc` or `src/EncouragementCatalog.mc` are serialized when they modify the same file.
 
----
+### Parallel Opportunities
 
-## Parallel Opportunities
-
-- Phase 1: T003 can run with T002, and T004 can run with SDK verification.
-- Phase 2: T010-T016 can proceed in parallel after the T005-T009 feasibility gate passes.
-- User Story 1: T017-T020 tests can run in parallel.
-- User Story 2: T025-T026 tests can run in parallel.
-- User Story 3: T030-T033 tests can run in parallel.
-- Different user stories may proceed in parallel after Phase 2, but each still depends on the platform gate.
+- Phase 1: T003 can run with T002; T004 can run alongside SDK verification.
+- User Story 1: T011 and T012 can run in parallel; T014 can proceed in parallel with T013 after the tests are in place.
+- User Story 2: T018 is independent of the user-facing text and audit tasks.
+- User Story 3: T021 and T022 can run in parallel before implementation.
+- Polish: T025 and T026 can run in parallel.
 
 ## Parallel Example: User Story 1
 
 ```text
-Task: "T017 [P] [US1] Add adapter contract test in tests/contract/test_generation_adapter.mc"
-Task: "T018 [P] [US1] Add no-network integration test in tests/integration/test_local_generation.mc"
-Task: "T019 [P] [US1] Add effort-context unit test in tests/unit/test_generation_context.mc"
-Task: "T020 [P] [US1] Add generation timing unit test in tests/unit/test_generation_timing.mc"
+Task: "T011 [P] [US1] Add unit tests in tests/unit/test_catalog_selection.mc"
+Task: "T012 [P] [US1] Add offline integration test in tests/integration/test_local_phrase_selection.mc"
 ```
 
 ---
@@ -167,25 +148,24 @@ Task: "T020 [P] [US1] Add generation timing unit test in tests/unit/test_generat
 
 ### MVP First (User Story 1 Only)
 
-1. Complete Phase 1 setup.
-2. Complete and pass the Phase 2 feasibility gate.
-3. Complete Phase 3 User Story 1.
-4. Stop and validate no-network local generation independently.
-5. Only proceed to usage-fee and failure-recovery stories after the MVP passes.
+1. Complete Phase 1 and the catalog resource foundation in Phase 2.
+2. Complete Phase 3 User Story 1.
+3. Validate context/language matching and offline operation on the simulator and target device.
+4. Stop and validate the MVP independently before adding fee-disclosure and failure-recovery work.
 
 ### Incremental Delivery
 
-1. Complete setup and the feasibility gate.
+1. Complete setup and supported resource packaging.
 2. Add User Story 1 as the MVP.
-3. Add User Story 2 to confirm free, offline use.
-4. Add User Story 3 to harden failure handling.
-5. Run final cross-cutting validation.
+3. Add User Story 2 to verify the no-fee, offline product experience.
+4. Add User Story 3 to harden missing, invalid, and no-match behavior.
+5. Run final resource, build, and device validation.
 
 ---
 
 ## Notes
 
 - `[P]` tasks operate on different files or independent concerns.
-- `[Story]` labels are used only for user-story phases.
-- The feasibility gate is intentionally blocking because remote or paired-phone generation would violate the specification.
-- `data-model.md` field constraints are cited at the implementing task that introduces each constrained field or state.
+- `[Story]` labels map user-story tasks to the specification.
+- `data-model.md` is canonical for field constraints; implementing tasks cite each constrained field explicitly.
+- The Edge Explore profile remains the only target; no LLM inference or external service is in scope.
