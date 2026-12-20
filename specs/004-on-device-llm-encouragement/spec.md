@@ -99,6 +99,12 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **SC-005**: Users can use the feature without a subscription, per-request charge, or paid service.
 - **SC-006**: The phrase catalog and selection remain within the supported device memory and package constraints.
 
+## Documentation Impact
+
+- The README MUST reflect the supported Edge Explore target, catalog languages and contexts, offline behavior, setup commands, and validation scenarios.
+- Changes to the SDK, target device, catalog schema/size, supported languages, effort contexts, or build/test workflow MUST update `README.md`, this specification, and the related design artifacts together.
+- A README/specification change is complete only when `.specify/scripts/bash/check-readme-sync.sh` passes.
+
 ## Assumptions
 
 - The supported target remains the Garmin Edge Explore (2018 generation), Connect IQ device ID `edgeexplore`, API level 3.1 / Connect IQ 3.1.3.

@@ -146,7 +146,12 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
    - Examples: public APIs for libraries, command schemas for CLI tools, endpoints for web services, grammars for parsers, UI contracts for applications
    - Skip if project is purely internal (build scripts, one-off tools, etc.)
 
-3. **Create quickstart validation guide** → `quickstart.md`:
+3. **Document README synchronization**:
+   - Identify every implementation fact that must remain consistent with `README.md`.
+   - Add the README synchronization requirement to `plan.md` and `quickstart.md`.
+   - Update `README.md` when target, SDK, setup, build/test commands, catalog/data size, supported languages, contexts, constraints, or usage behavior changes.
+
+4. **Create quickstart validation guide** → `quickstart.md`:
    - Document runnable validation scenarios that prove the feature works end-to-end
    - Include prerequisites, setup commands, test/run commands, and expected outcomes
    - Use links or references to contracts and data model details instead of duplicating them

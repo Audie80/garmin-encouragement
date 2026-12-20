@@ -117,6 +117,12 @@
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
 
+## Documentation Impact
+
+- [ ] Identify README sections affected by this feature: context, prerequisites, setup, build, tests, or usage.
+- [ ] Update `README.md` whenever target devices, SDK versions, supported languages, catalog/data size, commands, constraints, or user-visible behavior change.
+- [ ] Update linked design artifacts in `specs/` and run `.specify/scripts/bash/check-readme-sync.sh`.
+
 ## Assumptions
 
 <!--

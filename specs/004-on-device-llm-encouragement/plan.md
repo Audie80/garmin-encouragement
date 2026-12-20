@@ -52,6 +52,8 @@ The original LLM feasibility investigation is complete: the official Connect IQ 
 
 ### Documentation (this feature)
 
+The README, feature specification, quickstart, data model, and task list must describe the same supported target, catalog languages, contexts, build workflow, and validation limits. Any change to these facts requires updating every affected artifact and running `.specify/scripts/bash/check-readme-sync.sh`.
+
 ```text
 specs/004-on-device-llm-encouragement/
 ├── plan.md

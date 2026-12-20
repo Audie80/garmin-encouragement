@@ -18,6 +18,26 @@ The packaged catalog includes locale `en` as the default and locale `fr` as an a
 
 Every entry is a supportive prewritten phrase with no unsupported medical, health, or performance claim, shaming, or fear-based language. The catalog resource uses `catalogVersion: 1` and each entry has a unique `phraseId`.
 
+## README Synchronization
+
+After modifying the specification or catalog, verify that public project documentation remains accurate:
+
+```sh
+.specify/scripts/bash/check-readme-sync.sh
+```
+
+## Edge Explore Package Verification
+
+Build and run the package integration test for `edgeexplore`:
+
+```sh
+monkeyc -d edgeexplore -f monkey.jungle -o build/offline-encouragement.prg -y build/developer-key.der -l 2
+monkeyc -d edgeexplore -f build/test-monkey.jungle -t -o build/offline-encouragement-test.prg -y build/developer-key.der -l 2
+monkeydo build/offline-encouragement-test.prg edgeexplore -t
+```
+
+The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog version `1`, and contains 300 phrase entries.
+
 ## Run Scenarios
 
 ### Context and language selection
