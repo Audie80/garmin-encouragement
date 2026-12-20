@@ -46,12 +46,15 @@ Rules:
 - `slopeThresholdPercent`: number between 0 and 100
 - `currentSpeedThreshold`: positive number in bike-computer configured speed units
 - `averageSpeedThreshold`: positive number in bike-computer configured speed units
-- `averageSpeedWindowSeconds`: integer number of seconds
+- `averageSpeedWindow`: `CURRENT_RIDE`
 
 Rules:
 - Supported duration choices are 30, 60, or 120 seconds.
 - Preset slope thresholds are 3%, 5%, and 8%; custom slope thresholds remain within 0% to 100%.
-- The default profile is `standard`, with 30 seconds and 5% slope as defaults.
+- The predefined profiles are: low = 3% slope, 20 km/h, 120 seconds; standard = 5% slope, 25 km/h, 60 seconds; high = 8% slope, 30 km/h, 30 seconds.
+- Speed values are stored and evaluated in the bike-computer configured unit after converting the predefined km/h values.
+- Average speed is the entire-current-ride value; no rolling-window duration is used.
+- The default profile is `standard`, with 60 seconds, 5% slope, and 25 km/h as defaults.
 - Settings are stored locally through bike-computer application properties and are not transmitted.
 - Threshold settings may be edited while stopped or outside active workout mode.
 

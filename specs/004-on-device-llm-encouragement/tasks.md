@@ -40,16 +40,16 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Add unit tests for catalog selection, context priority, configured language, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
-- [ ] T012 [P] [US1] Add an offline integration test for high-effort phrase selection in `tests/integration/test_local_phrase_selection.mc`
+- [X] T011 [P] [US1] Add unit tests for catalog selection, context priority, configured language, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
+- [X] T012 [P] [US1] Add an offline integration test for high-effort phrase selection in `tests/integration/test_local_phrase_selection.mc`
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement catalog loading and compatibility state in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, and `PhraseCatalog.status`
-- [ ] T014 [P] [US1] Implement bike-computer-only eligible effort signals, configurable low/standard/high/custom thresholds, and effort priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.effortTimeEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.averageSpeedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
-- [ ] T015 [US1] Implement exact language/context matching and selection requests in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseEntry.phraseId`, `PhraseEntry.language`, `PhraseEntry.context`, `PhraseEntry.text`, `SelectionRequest.requestId`, `SelectionRequest.effortContext`, `SelectionRequest.language`, `SelectionRequest.displayLimit`, and `SelectionRequest.startedAt`
-- [ ] T016 [US1] Implement accepted selected-phrase records in `src/EncouragementValidator.mc` for `data-model.md` `SelectedEncouragement.phraseId`, `SelectedEncouragement.text`, `SelectedEncouragement.language`, `SelectedEncouragement.context`, `SelectedEncouragement.validationResult`, and `SelectedEncouragement.selectedAt`
-- [ ] T017 [US1] Wire eligible selection, accepted-phrase rendering, 60-second refresh, and non-repeat behavior into `src/Widget.mc`
+- [X] T013 [US1] Implement catalog loading and compatibility state in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, and `PhraseCatalog.status`
+- [X] T014 [P] [US1] Implement bike-computer-only eligible effort signals, configurable low/standard/high/custom thresholds, and effort priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.effortTimeEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.averageSpeedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
+- [X] T015 [US1] Implement exact language/context matching and selection requests in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseEntry.phraseId`, `PhraseEntry.language`, `PhraseEntry.context`, `PhraseEntry.text`, `SelectionRequest.requestId`, `SelectionRequest.effortContext`, `SelectionRequest.language`, `SelectionRequest.displayLimit`, and `SelectionRequest.startedAt`
+- [X] T016 [US1] Implement accepted selected-phrase records in `src/EncouragementValidator.mc` for `data-model.md` `SelectedEncouragement.phraseId`, `SelectedEncouragement.text`, `SelectedEncouragement.language`, `SelectedEncouragement.context`, `SelectedEncouragement.validationResult`, and `SelectedEncouragement.selectedAt`
+- [X] T017 [US1] Wire eligible selection, accepted-phrase rendering, 60-second refresh, and non-repeat behavior into `src/Widget.mc`
 
 **Checkpoint**: User Story 1 works independently with network disabled and renders only a matching, accepted phrase.
 

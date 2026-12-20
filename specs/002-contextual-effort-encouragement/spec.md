@@ -122,8 +122,9 @@ A cyclist briefly increases speed or sustains a high-effort period for the confi
 
 - Slope, current speed, average speed, and effort-duration observations may arrive at different times and must be evaluated against their latest valid bike-computer values.
 - Slope, speed, average-speed, and effort-duration thresholds use configured bike-computer values rather than fixed or assumed cyclist physiology thresholds.
-- The default profile is `standard`, with 30 seconds of sustained effort and a 5% slope threshold.
-- `low`, `standard`, `high`, and `custom` profiles are available; 60 and 120 seconds are duration alternatives, and 3% and 8% are slope alternatives.
+- The default profile is `standard`, with 60 seconds of sustained effort, 5% slope, and 25 km/h for the speed threshold.
+- `low`, `standard`, `high`, and `custom` profiles are available; low uses 3% / 20 km/h / 120 seconds, standard uses 5% / 25 km/h / 60 seconds, and high uses 8% / 30 km/h / 30 seconds.
+- Average speed uses the bike-computer value for the entire current ride; no shorter moving window is used.
 - Effort threshold settings are stored locally and may be edited while stopped or outside active workout mode.
 - Encouragement is intentionally dormant outside high-effort periods and is not a constant widget message.
 - Available sensor data is used only for real-time effort context and is not retained for a personal history unless required by a later feature.
