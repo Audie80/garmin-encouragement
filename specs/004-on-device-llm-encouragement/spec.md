@@ -8,6 +8,13 @@
 
 **Input**: User decision: keep the Garmin Edge Explore and replace local LLM generation with prewritten offline phrases.
 
+## Clarifications
+
+### Session 2026-12-20
+
+- Q: Which threshold values define the low, standard, and high effort profiles? → A: low requires 3% slope, 20 km/h, and 120 seconds; standard requires 5% slope, 25 km/h, and 60 seconds; high requires 8% slope, 30 km/h, and 30 seconds.
+- Q: Over which period should average speed be calculated? → A: Use the average speed for the entire current ride; no shorter moving window should be used.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Receive Contextual Encouragement Offline (Priority: P1)
@@ -82,10 +89,10 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **FR-013**: While high effort remains eligible, the application MUST respect the contextual refresh interval and MUST avoid immediately repeating a phrase when another valid phrase is available.
 - **FR-014**: Effort eligibility MUST be derived only from bike-computer data: slope percentage, current speed, average speed, or sustained effort duration.
 - **FR-015**: Heart-rate data MUST NOT trigger, select, validate, or prioritize encouragement.
-- **FR-016**: Effort thresholds MUST support low, standard, and high predefined profiles plus a custom profile.
+- **FR-016**: Effort thresholds MUST support low, standard, and high predefined profiles plus a custom profile. The low profile MUST use a 3% slope threshold, 20 km/h, and 120 seconds; standard MUST use 5%, 25 km/h, and 60 seconds; high MUST use 8%, 30 km/h, and 30 seconds.
 - **FR-017**: Configurable sustained-effort duration MUST support 30, 60, and 120 seconds.
 - **FR-018**: Configurable slope presets MUST include 3%, 5%, and 8%, with custom values restricted to 0% through 100%.
-- **FR-019**: Configurable current-speed and average-speed thresholds MUST use the bike-computer configured speed unit and positive values.
+- **FR-019**: Configurable current-speed and average-speed thresholds MUST use the bike-computer configured speed unit and positive values. Predefined profile values of 20, 25, and 30 km/h MUST be converted to the configured unit before use. Average speed MUST be the bike-computer value for the entire current ride, without a shorter moving window.
 - **FR-020**: Effort threshold settings MUST be stored locally and remain available offline without an account or network service.
 - **FR-021**: Threshold settings SHOULD be editable only while stopped or outside active workout mode.
 
@@ -118,8 +125,8 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - The supported target remains the Garmin Edge Explore (2018 generation), Connect IQ device ID `edgeexplore`, API level 3.1 / Connect IQ 3.1.3.
 - Current speed and average speed may provide the `SPEED` context; slope percentage may provide `SLOPE`; sustained effort duration may provide `EFFORT_TIME`.
 - The implementation MUST NOT depend on or infer a heart-rate source.
-- The default effort profile is `standard`; its defaults are 30 seconds of sustained effort and the 5% slope preset.
-- Threshold preferences are local application properties and are not transmitted or persisted as personal activity history.
+- The default effort profile is `standard`; its defaults are 60 seconds of sustained effort, 5% slope, and 25 km/h for both current-speed and whole-ride average-speed thresholds.
+- Threshold preferences are local application properties and are not transmitted or persisted as personal activity history. Average-speed eligibility uses the whole-ride average supplied by the bike computer.
 - Phrases are included in the application package as static local resources; phrase selection is deterministic and does not involve inference.
 - Only languages with a packaged catalog are supported. If the configured language is not packaged, the widget displays no encouragement rather than falling back to another language.
 - The contextual effort specification defines eligibility, context priority, and refresh interval.

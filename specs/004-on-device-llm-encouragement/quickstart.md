@@ -52,7 +52,7 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 ### Effort threshold configuration
 
 1. Open the widget settings and select `low`, `standard`, `high`, or `custom`.
-2. Confirm the standard defaults: 30 seconds of sustained effort and a 5% slope threshold.
+2. Confirm the standard defaults: 60 seconds of sustained effort, 5% slope, and 25 km/h for both current and whole-ride average speed.
 3. Verify the duration choices 30, 60, and 120 seconds.
 4. Verify the slope presets 3%, 5%, and 8%; confirm custom values remain from 0% through 100%.
 5. Configure positive current-speed and average-speed thresholds in the bike-computer speed unit.
