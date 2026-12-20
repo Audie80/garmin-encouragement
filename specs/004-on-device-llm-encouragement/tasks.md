@@ -40,8 +40,8 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Add unit tests for catalog selection, context priority, configured language, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
-- [ ] T012 [P] [US1] Add an offline integration test for high-effort phrase selection in `tests/integration/test_local_phrase_selection.mc`
+- [X] T011 [P] [US1] Add unit tests for catalog selection, context priority, configured language, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
+- [X] T012 [P] [US1] Add an offline integration test for high-effort phrase selection in `tests/integration/test_local_phrase_selection.mc`
 
 ### Implementation for User Story 1
 
