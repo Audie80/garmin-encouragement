@@ -26,7 +26,7 @@
 - [X] T007 Replace the empty model module with the catalog module in `src/EncouragementCatalog.mc`
 - [X] T008 Create the Connect IQ project descriptor in `monkey.jungle`, target manifest in `manifest.xml`, minimal app entry in `src/EncouragementApp.mc`, required name/icon resources, and JSON resource declaration in `resources/jsonData/jsonResources.xml`
 - [X] T009 Author and review actual phrase text (not just the schema) in `resources/jsonData/phrase-catalog.json`, covering each included language/context pair and checking every entry against FR-007 and `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, `PhraseEntry.language`, `PhraseEntry.context`, and `PhraseEntry.text`; document catalog language/context coverage in `specs/004-on-device-llm-encouragement/quickstart.md`
-- [ ] T010 Build and package the app for the Edge Explore simulator and verify the manifest and static catalog resource are included in `tests/integration/test_phrase_catalog_package.mc`
+- [X] T010 Build and package the app for the Edge Explore simulator and verify the manifest and static catalog resource are included in `tests/integration/test_phrase_catalog_package.mc`
 
 **Checkpoint**: The supported target can load the packaged phrase catalog without an inference runtime.
 
