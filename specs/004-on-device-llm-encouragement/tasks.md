@@ -25,8 +25,8 @@
 - [X] T006 Replace the unsupported LLM scope with the offline phrase-catalog scope in `specs/004-on-device-llm-encouragement/spec.md`, `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/phrase-catalog.md`, and `checklists/requirements.md`
 - [X] T007 Replace the empty model module with the catalog module in `src/EncouragementCatalog.mc`
 - [X] T008 Create the Connect IQ project descriptor in `monkey.jungle`, target manifest in `manifest.xml`, minimal app entry in `src/EncouragementApp.mc`, required name/icon resources, and JSON resource declaration in `resources/jsonData/jsonResources.xml`
-- [ ] T009 Author and review actual phrase text (not just the schema) in `resources/jsonData/phrase-catalog.json`, covering each included language/context pair and checking every entry against FR-007 and `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, `PhraseEntry.language`, `PhraseEntry.context`, and `PhraseEntry.text`; document catalog language/context coverage in `specs/004-on-device-llm-encouragement/quickstart.md`
-- [ ] T010 Build and package the app for the Edge Explore simulator and verify the manifest and static catalog resource are included in `tests/integration/test_phrase_catalog_package.mc`
+- [X] T009 Author and review actual phrase text (not just the schema) in `resources/jsonData/phrase-catalog.json`, covering each included language/context pair and checking every entry against FR-007 and `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, `PhraseEntry.language`, `PhraseEntry.context`, and `PhraseEntry.text`; document catalog language/context coverage in `specs/004-on-device-llm-encouragement/quickstart.md`
+- [X] T010 Build and package the app for the Edge Explore simulator and verify the manifest and static catalog resource are included in `tests/integration/test_phrase_catalog_package.mc`
 
 **Checkpoint**: The supported target can load the packaged phrase catalog without an inference runtime.
 
@@ -46,7 +46,7 @@
 ### Implementation for User Story 1
 
 - [ ] T013 [US1] Implement catalog loading and compatibility state in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, and `PhraseCatalog.status`
-- [ ] T014 [P] [US1] Implement eligible effort signals and priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.heartRateEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
+- [ ] T014 [P] [US1] Implement bike-computer-only eligible effort signals, configurable low/standard/high/custom thresholds, and effort priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.effortTimeEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.averageSpeedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
 - [ ] T015 [US1] Implement exact language/context matching and selection requests in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseEntry.phraseId`, `PhraseEntry.language`, `PhraseEntry.context`, `PhraseEntry.text`, `SelectionRequest.requestId`, `SelectionRequest.effortContext`, `SelectionRequest.language`, `SelectionRequest.displayLimit`, and `SelectionRequest.startedAt`
 - [ ] T016 [US1] Implement accepted selected-phrase records in `src/EncouragementValidator.mc` for `data-model.md` `SelectedEncouragement.phraseId`, `SelectedEncouragement.text`, `SelectedEncouragement.language`, `SelectedEncouragement.context`, `SelectedEncouragement.validationResult`, and `SelectedEncouragement.selectedAt`
 - [ ] T017 [US1] Wire eligible selection, accepted-phrase rendering, 60-second refresh, and non-repeat behavior into `src/Widget.mc`

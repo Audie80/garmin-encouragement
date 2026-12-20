@@ -80,6 +80,14 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **FR-011**: The application MUST NOT send effort measurements, selected phrases, or other personal activity data to an external service.
 - **FR-012**: The application MUST make clear to users that encouragement uses prewritten phrases stored locally and does not require a paid service.
 - **FR-013**: While high effort remains eligible, the application MUST respect the contextual refresh interval and MUST avoid immediately repeating a phrase when another valid phrase is available.
+- **FR-014**: Effort eligibility MUST be derived only from bike-computer data: slope percentage, current speed, average speed, or sustained effort duration.
+- **FR-015**: Heart-rate data MUST NOT trigger, select, validate, or prioritize encouragement.
+- **FR-016**: Effort thresholds MUST support low, standard, and high predefined profiles plus a custom profile.
+- **FR-017**: Configurable sustained-effort duration MUST support 30, 60, and 120 seconds.
+- **FR-018**: Configurable slope presets MUST include 3%, 5%, and 8%, with custom values restricted to 0% through 100%.
+- **FR-019**: Configurable current-speed and average-speed thresholds MUST use the bike-computer configured speed unit and positive values.
+- **FR-020**: Effort threshold settings MUST be stored locally and remain available offline without an account or network service.
+- **FR-021**: Threshold settings SHOULD be editable only while stopped or outside active workout mode.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -99,9 +107,19 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **SC-005**: Users can use the feature without a subscription, per-request charge, or paid service.
 - **SC-006**: The phrase catalog and selection remain within the supported device memory and package constraints.
 
+## Documentation Impact
+
+- The README MUST reflect the supported Edge Explore target, catalog languages and contexts, offline behavior, setup commands, and validation scenarios.
+- Changes to the SDK, target device, catalog schema/size, supported languages, effort contexts, or build/test workflow MUST update `README.md`, this specification, and the related design artifacts together.
+- A README/specification change is complete only when `.specify/scripts/bash/check-readme-sync.sh` passes.
+
 ## Assumptions
 
 - The supported target remains the Garmin Edge Explore (2018 generation), Connect IQ device ID `edgeexplore`, API level 3.1 / Connect IQ 3.1.3.
+- Current speed and average speed may provide the `SPEED` context; slope percentage may provide `SLOPE`; sustained effort duration may provide `EFFORT_TIME`.
+- The implementation MUST NOT depend on or infer a heart-rate source.
+- The default effort profile is `standard`; its defaults are 30 seconds of sustained effort and the 5% slope preset.
+- Threshold preferences are local application properties and are not transmitted or persisted as personal activity history.
 - Phrases are included in the application package as static local resources; phrase selection is deterministic and does not involve inference.
 - Only languages with a packaged catalog are supported. If the configured language is not packaged, the widget displays no encouragement rather than falling back to another language.
 - The contextual effort specification defines eligibility, context priority, and refresh interval.

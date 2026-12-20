@@ -1,1 +1,1805 @@
-{"catalogVersion":1,"phrases":[]}
+{
+  "catalogVersion": 1,
+  "phrases": [
+    {
+      "phraseId": "en-effort-time-001",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep your steady rhythm."
+    },
+    {
+      "phraseId": "en-effort-time-002",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay smooth and focused."
+    },
+    {
+      "phraseId": "en-effort-time-003",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Find a pace you can hold."
+    },
+    {
+      "phraseId": "en-effort-time-004",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep breathing calm and even."
+    },
+    {
+      "phraseId": "en-effort-time-005",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Let every pedal stroke flow."
+    },
+    {
+      "phraseId": "en-effort-time-006",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay present in the effort."
+    },
+    {
+      "phraseId": "en-effort-time-007",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep your shoulders relaxed."
+    },
+    {
+      "phraseId": "en-effort-time-008",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Roll forward with control."
+    },
+    {
+      "phraseId": "en-effort-time-009",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Trust the rhythm you have built."
+    },
+    {
+      "phraseId": "en-effort-time-010",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay steady through this moment."
+    },
+    {
+      "phraseId": "en-effort-time-011",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep the next minute simple."
+    },
+    {
+      "phraseId": "en-effort-time-012",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Settle into a strong cadence."
+    },
+    {
+      "phraseId": "en-effort-time-013",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "One smooth pedal stroke at a time."
+    },
+    {
+      "phraseId": "en-effort-time-014",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep your movement relaxed."
+    },
+    {
+      "phraseId": "en-effort-time-015",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Hold a calm, steady effort."
+    },
+    {
+      "phraseId": "en-effort-time-016",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay focused on the road ahead."
+    },
+    {
+      "phraseId": "en-effort-time-017",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep the pressure even."
+    },
+    {
+      "phraseId": "en-effort-time-018",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Find ease inside the effort."
+    },
+    {
+      "phraseId": "en-effort-time-019",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay balanced and in control."
+    },
+    {
+      "phraseId": "en-effort-time-020",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep moving steadily."
+    },
+    {
+      "phraseId": "en-effort-time-021",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Make this moment manageable."
+    },
+    {
+      "phraseId": "en-effort-time-022",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep your pace consistent."
+    },
+    {
+      "phraseId": "en-effort-time-023",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Relax your grip and breathe."
+    },
+    {
+      "phraseId": "en-effort-time-024",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay attentive to your form."
+    },
+    {
+      "phraseId": "en-effort-time-025",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep the effort purposeful."
+    },
+    {
+      "phraseId": "en-effort-time-026",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Smooth can be strong."
+    },
+    {
+      "phraseId": "en-effort-time-027",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Let the rhythm carry you."
+    },
+    {
+      "phraseId": "en-effort-time-028",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay committed to this pace."
+    },
+    {
+      "phraseId": "en-effort-time-029",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep a clear, calm focus."
+    },
+    {
+      "phraseId": "en-effort-time-030",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Build confidence with each stroke."
+    },
+    {
+      "phraseId": "en-effort-time-031",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep the effort under control."
+    },
+    {
+      "phraseId": "en-effort-time-032",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay tall and pedal smoothly."
+    },
+    {
+      "phraseId": "en-effort-time-033",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Continue with a steady mindset."
+    },
+    {
+      "phraseId": "en-effort-time-034",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep finding the next good stroke."
+    },
+    {
+      "phraseId": "en-effort-time-035",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Hold your form with ease."
+    },
+    {
+      "phraseId": "en-effort-time-036",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay calm and keep rolling."
+    },
+    {
+      "phraseId": "en-effort-time-037",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep your momentum steady."
+    },
+    {
+      "phraseId": "en-effort-time-038",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Make each stroke smooth."
+    },
+    {
+      "phraseId": "en-effort-time-039",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay focused on what is next."
+    },
+    {
+      "phraseId": "en-effort-time-040",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep the rhythm comfortable."
+    },
+    {
+      "phraseId": "en-effort-time-041",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Maintain a balanced effort."
+    },
+    {
+      "phraseId": "en-effort-time-042",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay relaxed between efforts."
+    },
+    {
+      "phraseId": "en-effort-time-043",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep moving with intention."
+    },
+    {
+      "phraseId": "en-effort-time-044",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Find consistency in your cadence."
+    },
+    {
+      "phraseId": "en-effort-time-045",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay patient with the effort."
+    },
+    {
+      "phraseId": "en-effort-time-046",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep your effort sustainable."
+    },
+    {
+      "phraseId": "en-effort-time-047",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Let control guide each stroke."
+    },
+    {
+      "phraseId": "en-effort-time-048",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Stay engaged and composed."
+    },
+    {
+      "phraseId": "en-effort-time-049",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "Keep the wheels turning steadily."
+    },
+    {
+      "phraseId": "en-effort-time-050",
+      "language": "en",
+      "context": "EFFORT_TIME",
+      "text": "You are in control of this effort."
+    },
+    {
+      "phraseId": "en-slope-001",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Take it one pedal at a time."
+    },
+    {
+      "phraseId": "en-slope-002",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay strong through this climb."
+    },
+    {
+      "phraseId": "en-slope-003",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your climb steady."
+    },
+    {
+      "phraseId": "en-slope-004",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "One turn of the pedals at a time."
+    },
+    {
+      "phraseId": "en-slope-005",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Find a rhythm for the hill."
+    },
+    {
+      "phraseId": "en-slope-006",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your head and body steady."
+    },
+    {
+      "phraseId": "en-slope-007",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Climb with calm control."
+    },
+    {
+      "phraseId": "en-slope-008",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep each pedal stroke even."
+    },
+    {
+      "phraseId": "en-slope-009",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Settle into the slope."
+    },
+    {
+      "phraseId": "en-slope-010",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay focused on this section."
+    },
+    {
+      "phraseId": "en-slope-011",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your breathing relaxed."
+    },
+    {
+      "phraseId": "en-slope-012",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Move through the climb steadily."
+    },
+    {
+      "phraseId": "en-slope-013",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay smooth on the hill."
+    },
+    {
+      "phraseId": "en-slope-014",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your form balanced."
+    },
+    {
+      "phraseId": "en-slope-015",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Approach the hill with patience."
+    },
+    {
+      "phraseId": "en-slope-016",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Let control lead the climb."
+    },
+    {
+      "phraseId": "en-slope-017",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep the next section simple."
+    },
+    {
+      "phraseId": "en-slope-018",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay composed on the incline."
+    },
+    {
+      "phraseId": "en-slope-019",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your cadence consistent."
+    },
+    {
+      "phraseId": "en-slope-020",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Roll onward with purpose."
+    },
+    {
+      "phraseId": "en-slope-021",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep the climb manageable."
+    },
+    {
+      "phraseId": "en-slope-022",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay relaxed and determined."
+    },
+    {
+      "phraseId": "en-slope-023",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Choose a smooth climbing rhythm."
+    },
+    {
+      "phraseId": "en-slope-024",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your movement steady."
+    },
+    {
+      "phraseId": "en-slope-025",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Hold a calm line uphill."
+    },
+    {
+      "phraseId": "en-slope-026",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep climbing with control."
+    },
+    {
+      "phraseId": "en-slope-027",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay balanced through the climb."
+    },
+    {
+      "phraseId": "en-slope-028",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Take the incline at your pace."
+    },
+    {
+      "phraseId": "en-slope-029",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your effort even."
+    },
+    {
+      "phraseId": "en-slope-030",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Find the next steady stroke."
+    },
+    {
+      "phraseId": "en-slope-031",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay present with each turn."
+    },
+    {
+      "phraseId": "en-slope-032",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep the road in focus."
+    },
+    {
+      "phraseId": "en-slope-033",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Climb smoothly and steadily."
+    },
+    {
+      "phraseId": "en-slope-034",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep pressure off your shoulders."
+    },
+    {
+      "phraseId": "en-slope-035",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay attentive to your cadence."
+    },
+    {
+      "phraseId": "en-slope-036",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep the climb feeling clear."
+    },
+    {
+      "phraseId": "en-slope-037",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Move uphill with purpose."
+    },
+    {
+      "phraseId": "en-slope-038",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep your line and rhythm."
+    },
+    {
+      "phraseId": "en-slope-039",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay in the moment."
+    },
+    {
+      "phraseId": "en-slope-040",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep each section controlled."
+    },
+    {
+      "phraseId": "en-slope-041",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Maintain an easy, steady form."
+    },
+    {
+      "phraseId": "en-slope-042",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep rolling toward the crest."
+    },
+    {
+      "phraseId": "en-slope-043",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay patient on the climb."
+    },
+    {
+      "phraseId": "en-slope-044",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Let the hill come to you."
+    },
+    {
+      "phraseId": "en-slope-045",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep a smooth body position."
+    },
+    {
+      "phraseId": "en-slope-046",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Build momentum one stroke at a time."
+    },
+    {
+      "phraseId": "en-slope-047",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Stay focused and keep climbing."
+    },
+    {
+      "phraseId": "en-slope-048",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Keep the effort measured."
+    },
+    {
+      "phraseId": "en-slope-049",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "Pedal through the slope smoothly."
+    },
+    {
+      "phraseId": "en-slope-050",
+      "language": "en",
+      "context": "SLOPE",
+      "text": "You have control of this climb."
+    },
+    {
+      "phraseId": "en-speed-001",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep your effort controlled."
+    },
+    {
+      "phraseId": "en-speed-002",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Hold your line and keep moving."
+    },
+    {
+      "phraseId": "en-speed-003",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay smooth through the pace."
+    },
+    {
+      "phraseId": "en-speed-004",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep your form balanced."
+    },
+    {
+      "phraseId": "en-speed-005",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Find a steady flow."
+    },
+    {
+      "phraseId": "en-speed-006",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep moving with purpose."
+    },
+    {
+      "phraseId": "en-speed-007",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay relaxed at this speed."
+    },
+    {
+      "phraseId": "en-speed-008",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Hold a clear, calm line."
+    },
+    {
+      "phraseId": "en-speed-009",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the wheels turning smoothly."
+    },
+    {
+      "phraseId": "en-speed-010",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Maintain a controlled pace."
+    },
+    {
+      "phraseId": "en-speed-011",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay attentive to the road."
+    },
+    {
+      "phraseId": "en-speed-012",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep your rhythm consistent."
+    },
+    {
+      "phraseId": "en-speed-013",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Move forward with ease."
+    },
+    {
+      "phraseId": "en-speed-014",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the effort in control."
+    },
+    {
+      "phraseId": "en-speed-015",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay focused at this pace."
+    },
+    {
+      "phraseId": "en-speed-016",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep your shoulders loose."
+    },
+    {
+      "phraseId": "en-speed-017",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Let smooth pedaling guide you."
+    },
+    {
+      "phraseId": "en-speed-018",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Hold your line with confidence."
+    },
+    {
+      "phraseId": "en-speed-019",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the pace composed."
+    },
+    {
+      "phraseId": "en-speed-020",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay present and moving."
+    },
+    {
+      "phraseId": "en-speed-021",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the flow steady."
+    },
+    {
+      "phraseId": "en-speed-022",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Pedal with a balanced effort."
+    },
+    {
+      "phraseId": "en-speed-023",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay calm through the rush."
+    },
+    {
+      "phraseId": "en-speed-024",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep your movement efficient."
+    },
+    {
+      "phraseId": "en-speed-025",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Hold the rhythm you chose."
+    },
+    {
+      "phraseId": "en-speed-026",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the pace comfortable."
+    },
+    {
+      "phraseId": "en-speed-027",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay composed and focused."
+    },
+    {
+      "phraseId": "en-speed-028",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the next meter clear."
+    },
+    {
+      "phraseId": "en-speed-029",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Maintain a smooth momentum."
+    },
+    {
+      "phraseId": "en-speed-030",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep breathing with the effort."
+    },
+    {
+      "phraseId": "en-speed-031",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay in control of the speed."
+    },
+    {
+      "phraseId": "en-speed-032",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the ride feeling steady."
+    },
+    {
+      "phraseId": "en-speed-033",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Move with intention."
+    },
+    {
+      "phraseId": "en-speed-034",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep your cadence easy to hold."
+    },
+    {
+      "phraseId": "en-speed-035",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay focused on the line ahead."
+    },
+    {
+      "phraseId": "en-speed-036",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the pressure even."
+    },
+    {
+      "phraseId": "en-speed-037",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Let momentum stay measured."
+    },
+    {
+      "phraseId": "en-speed-038",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the pace purposeful."
+    },
+    {
+      "phraseId": "en-speed-039",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay smooth through this section."
+    },
+    {
+      "phraseId": "en-speed-040",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Hold your form and keep rolling."
+    },
+    {
+      "phraseId": "en-speed-041",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep control with every turn."
+    },
+    {
+      "phraseId": "en-speed-042",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Maintain a calm, steady flow."
+    },
+    {
+      "phraseId": "en-speed-043",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep moving without rushing."
+    },
+    {
+      "phraseId": "en-speed-044",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay balanced at this pace."
+    },
+    {
+      "phraseId": "en-speed-045",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the effort clear and steady."
+    },
+    {
+      "phraseId": "en-speed-046",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Let control set the rhythm."
+    },
+    {
+      "phraseId": "en-speed-047",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Stay engaged and composed."
+    },
+    {
+      "phraseId": "en-speed-048",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Keep the ride in balance."
+    },
+    {
+      "phraseId": "en-speed-049",
+      "language": "en",
+      "context": "SPEED",
+      "text": "Find flow in this stretch."
+    },
+    {
+      "phraseId": "en-speed-050",
+      "language": "en",
+      "context": "SPEED",
+      "text": "You are in control of this pace."
+    },
+    {
+      "phraseId": "fr-effort-time-001",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez votre rythme régulier."
+    },
+    {
+      "phraseId": "fr-effort-time-002",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez souple et concentré."
+    },
+    {
+      "phraseId": "fr-effort-time-003",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Trouvez un rythme soutenable."
+    },
+    {
+      "phraseId": "fr-effort-time-004",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez une respiration calme."
+    },
+    {
+      "phraseId": "fr-effort-time-005",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Laissez chaque coup de pédale couler."
+    },
+    {
+      "phraseId": "fr-effort-time-006",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez présent dans l'effort."
+    },
+    {
+      "phraseId": "fr-effort-time-007",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez les épaules détendues."
+    },
+    {
+      "phraseId": "fr-effort-time-008",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Avancez avec maîtrise."
+    },
+    {
+      "phraseId": "fr-effort-time-009",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Faites confiance à votre rythme."
+    },
+    {
+      "phraseId": "fr-effort-time-010",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez stable dans cet instant."
+    },
+    {
+      "phraseId": "fr-effort-time-011",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Simplifiez la prochaine minute."
+    },
+    {
+      "phraseId": "fr-effort-time-012",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Installez-vous dans un bon rythme."
+    },
+    {
+      "phraseId": "fr-effort-time-013",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Un coup de pédale fluide à la fois."
+    },
+    {
+      "phraseId": "fr-effort-time-014",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez vos mouvements détendus."
+    },
+    {
+      "phraseId": "fr-effort-time-015",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Maintenez un effort calme."
+    },
+    {
+      "phraseId": "fr-effort-time-016",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Conservez les yeux sur la route."
+    },
+    {
+      "phraseId": "fr-effort-time-017",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez une pression régulière."
+    },
+    {
+      "phraseId": "fr-effort-time-018",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Cherchez la simplicité dans l'effort."
+    },
+    {
+      "phraseId": "fr-effort-time-019",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez équilibré et maître."
+    },
+    {
+      "phraseId": "fr-effort-time-020",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Continuez avec régularité."
+    },
+    {
+      "phraseId": "fr-effort-time-021",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Rendez cet instant gérable."
+    },
+    {
+      "phraseId": "fr-effort-time-022",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez une allure constante."
+    },
+    {
+      "phraseId": "fr-effort-time-023",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Relâchez les mains et respirez."
+    },
+    {
+      "phraseId": "fr-effort-time-024",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Surveillez votre posture."
+    },
+    {
+      "phraseId": "fr-effort-time-025",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez un effort précis."
+    },
+    {
+      "phraseId": "fr-effort-time-026",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Le geste fluide peut être puissant."
+    },
+    {
+      "phraseId": "fr-effort-time-027",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Laissez le rythme vous porter."
+    },
+    {
+      "phraseId": "fr-effort-time-028",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez fidèle à cette allure."
+    },
+    {
+      "phraseId": "fr-effort-time-029",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez une concentration calme."
+    },
+    {
+      "phraseId": "fr-effort-time-030",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Prenez confiance à chaque coup."
+    },
+    {
+      "phraseId": "fr-effort-time-031",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez l'effort sous contrôle."
+    },
+    {
+      "phraseId": "fr-effort-time-032",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Tenez-vous droit et pédalez doucement."
+    },
+    {
+      "phraseId": "fr-effort-time-033",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Continuez avec un esprit stable."
+    },
+    {
+      "phraseId": "fr-effort-time-034",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Cherchez le prochain bon geste."
+    },
+    {
+      "phraseId": "fr-effort-time-035",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez une posture aisée."
+    },
+    {
+      "phraseId": "fr-effort-time-036",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez calme et continuez."
+    },
+    {
+      "phraseId": "fr-effort-time-037",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez votre élan régulier."
+    },
+    {
+      "phraseId": "fr-effort-time-038",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Rendez chaque coup fluide."
+    },
+    {
+      "phraseId": "fr-effort-time-039",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Concentrez-vous sur la suite."
+    },
+    {
+      "phraseId": "fr-effort-time-040",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez un rythme confortable."
+    },
+    {
+      "phraseId": "fr-effort-time-041",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Maintenez un effort équilibré."
+    },
+    {
+      "phraseId": "fr-effort-time-042",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez détendu entre les efforts."
+    },
+    {
+      "phraseId": "fr-effort-time-043",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Avancez avec intention."
+    },
+    {
+      "phraseId": "fr-effort-time-044",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Cherchez la constance dans la cadence."
+    },
+    {
+      "phraseId": "fr-effort-time-045",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Soyez patient avec l'effort."
+    },
+    {
+      "phraseId": "fr-effort-time-046",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez un effort durable."
+    },
+    {
+      "phraseId": "fr-effort-time-047",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Laissez la maîtrise guider le coup."
+    },
+    {
+      "phraseId": "fr-effort-time-048",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Restez engagé et posé."
+    },
+    {
+      "phraseId": "fr-effort-time-049",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Gardez les roues en mouvement."
+    },
+    {
+      "phraseId": "fr-effort-time-050",
+      "language": "fr",
+      "context": "EFFORT_TIME",
+      "text": "Vous maîtrisez cet effort."
+    },
+    {
+      "phraseId": "fr-slope-001",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Prenez la côte coup de pédale par coup."
+    },
+    {
+      "phraseId": "fr-slope-002",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez solide dans cette montée."
+    },
+    {
+      "phraseId": "fr-slope-003",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une montée régulière."
+    },
+    {
+      "phraseId": "fr-slope-004",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Un tour de pédale à la fois."
+    },
+    {
+      "phraseId": "fr-slope-005",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Trouvez un rythme pour la pente."
+    },
+    {
+      "phraseId": "fr-slope-006",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez la tête et le corps calmes."
+    },
+    {
+      "phraseId": "fr-slope-007",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Montez avec une maîtrise calme."
+    },
+    {
+      "phraseId": "fr-slope-008",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez chaque coup bien équilibré."
+    },
+    {
+      "phraseId": "fr-slope-009",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Installez-vous dans la pente."
+    },
+    {
+      "phraseId": "fr-slope-010",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Concentrez-vous sur ce passage."
+    },
+    {
+      "phraseId": "fr-slope-011",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une respiration détendue."
+    },
+    {
+      "phraseId": "fr-slope-012",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Traversez la montée avec régularité."
+    },
+    {
+      "phraseId": "fr-slope-013",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez fluide dans la côte."
+    },
+    {
+      "phraseId": "fr-slope-014",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une posture équilibrée."
+    },
+    {
+      "phraseId": "fr-slope-015",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Abordez la pente avec patience."
+    },
+    {
+      "phraseId": "fr-slope-016",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Laissez la maîtrise guider la montée."
+    },
+    {
+      "phraseId": "fr-slope-017",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Simplifiez le prochain passage."
+    },
+    {
+      "phraseId": "fr-slope-018",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez posé dans la montée."
+    },
+    {
+      "phraseId": "fr-slope-019",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une cadence constante."
+    },
+    {
+      "phraseId": "fr-slope-020",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Avancez avec détermination."
+    },
+    {
+      "phraseId": "fr-slope-021",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez la montée gérable."
+    },
+    {
+      "phraseId": "fr-slope-022",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez détendu et déterminé."
+    },
+    {
+      "phraseId": "fr-slope-023",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Choisissez un rythme fluide."
+    },
+    {
+      "phraseId": "fr-slope-024",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez vos mouvements réguliers."
+    },
+    {
+      "phraseId": "fr-slope-025",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une ligne calme en montée."
+    },
+    {
+      "phraseId": "fr-slope-026",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Continuez la montée avec maîtrise."
+    },
+    {
+      "phraseId": "fr-slope-027",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez équilibré dans la côte."
+    },
+    {
+      "phraseId": "fr-slope-028",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Prenez la pente à votre rythme."
+    },
+    {
+      "phraseId": "fr-slope-029",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez un effort uniforme."
+    },
+    {
+      "phraseId": "fr-slope-030",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Cherchez le prochain coup régulier."
+    },
+    {
+      "phraseId": "fr-slope-031",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez présent à chaque tour."
+    },
+    {
+      "phraseId": "fr-slope-032",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez la route en perspective."
+    },
+    {
+      "phraseId": "fr-slope-033",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Montez avec douceur et régularité."
+    },
+    {
+      "phraseId": "fr-slope-034",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Décontractez vos épaules."
+    },
+    {
+      "phraseId": "fr-slope-035",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Surveillez votre cadence."
+    },
+    {
+      "phraseId": "fr-slope-036",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez la montée claire."
+    },
+    {
+      "phraseId": "fr-slope-037",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Progressez avec intention."
+    },
+    {
+      "phraseId": "fr-slope-038",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez votre ligne et votre rythme."
+    },
+    {
+      "phraseId": "fr-slope-039",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez dans l'instant présent."
+    },
+    {
+      "phraseId": "fr-slope-040",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Maîtrisez chaque portion."
+    },
+    {
+      "phraseId": "fr-slope-041",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une posture simple."
+    },
+    {
+      "phraseId": "fr-slope-042",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Continuez vers le sommet."
+    },
+    {
+      "phraseId": "fr-slope-043",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Soyez patient dans la montée."
+    },
+    {
+      "phraseId": "fr-slope-044",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Laissez la côte venir à vous."
+    },
+    {
+      "phraseId": "fr-slope-045",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez une position fluide."
+    },
+    {
+      "phraseId": "fr-slope-046",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Progressez coup après coup."
+    },
+    {
+      "phraseId": "fr-slope-047",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Restez concentré et continuez."
+    },
+    {
+      "phraseId": "fr-slope-048",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Gardez un effort mesuré."
+    },
+    {
+      "phraseId": "fr-slope-049",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Pédalez doucement dans la pente."
+    },
+    {
+      "phraseId": "fr-slope-050",
+      "language": "fr",
+      "context": "SLOPE",
+      "text": "Vous maîtrisez cette montée."
+    },
+    {
+      "phraseId": "fr-speed-001",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez l'effort sous contrôle."
+    },
+    {
+      "phraseId": "fr-speed-002",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez votre ligne et avancez."
+    },
+    {
+      "phraseId": "fr-speed-003",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez fluide à cette allure."
+    },
+    {
+      "phraseId": "fr-speed-004",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez une posture équilibrée."
+    },
+    {
+      "phraseId": "fr-speed-005",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Trouvez un flux régulier."
+    },
+    {
+      "phraseId": "fr-speed-006",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Avancez avec intention."
+    },
+    {
+      "phraseId": "fr-speed-007",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez détendu à cette vitesse."
+    },
+    {
+      "phraseId": "fr-speed-008",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez une ligne claire."
+    },
+    {
+      "phraseId": "fr-speed-009",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez les roues en mouvement."
+    },
+    {
+      "phraseId": "fr-speed-010",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Maintenez une allure maîtrisée."
+    },
+    {
+      "phraseId": "fr-speed-011",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez attentif à la route."
+    },
+    {
+      "phraseId": "fr-speed-012",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez un rythme constant."
+    },
+    {
+      "phraseId": "fr-speed-013",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Avancez avec aisance."
+    },
+    {
+      "phraseId": "fr-speed-014",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez l'effort maîtrisé."
+    },
+    {
+      "phraseId": "fr-speed-015",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez concentré à cette allure."
+    },
+    {
+      "phraseId": "fr-speed-016",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez les épaules souples."
+    },
+    {
+      "phraseId": "fr-speed-017",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Laissez le pédalage guider."
+    },
+    {
+      "phraseId": "fr-speed-018",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez la ligne avec confiance."
+    },
+    {
+      "phraseId": "fr-speed-019",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez cette allure avec calme."
+    },
+    {
+      "phraseId": "fr-speed-020",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez présent et avancez."
+    },
+    {
+      "phraseId": "fr-speed-021",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez un flux régulier."
+    },
+    {
+      "phraseId": "fr-speed-022",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Pédalez avec équilibre."
+    },
+    {
+      "phraseId": "fr-speed-023",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez calme dans la vitesse."
+    },
+    {
+      "phraseId": "fr-speed-024",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez des mouvements efficaces."
+    },
+    {
+      "phraseId": "fr-speed-025",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez le rythme choisi."
+    },
+    {
+      "phraseId": "fr-speed-026",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez une allure confortable."
+    },
+    {
+      "phraseId": "fr-speed-027",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez posé et concentré."
+    },
+    {
+      "phraseId": "fr-speed-028",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez le prochain mètre libre."
+    },
+    {
+      "phraseId": "fr-speed-029",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Maintenez une cadence fluide."
+    },
+    {
+      "phraseId": "fr-speed-030",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Respirez avec l'effort."
+    },
+    {
+      "phraseId": "fr-speed-031",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez maître de la vitesse."
+    },
+    {
+      "phraseId": "fr-speed-032",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez la route régulière."
+    },
+    {
+      "phraseId": "fr-speed-033",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Avancez avec intention."
+    },
+    {
+      "phraseId": "fr-speed-034",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez une cadence facile."
+    },
+    {
+      "phraseId": "fr-speed-035",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Fixez la ligne devant vous."
+    },
+    {
+      "phraseId": "fr-speed-036",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez une pression régulière."
+    },
+    {
+      "phraseId": "fr-speed-037",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez l'élan mesuré."
+    },
+    {
+      "phraseId": "fr-speed-038",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez une allure précise."
+    },
+    {
+      "phraseId": "fr-speed-039",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez fluide dans ce passage."
+    },
+    {
+      "phraseId": "fr-speed-040",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez la posture et continuez."
+    },
+    {
+      "phraseId": "fr-speed-041",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez le contrôle à chaque tour."
+    },
+    {
+      "phraseId": "fr-speed-042",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Maintenez un flux calme."
+    },
+    {
+      "phraseId": "fr-speed-043",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Continuez sans vous précipiter."
+    },
+    {
+      "phraseId": "fr-speed-044",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez équilibré à cette allure."
+    },
+    {
+      "phraseId": "fr-speed-045",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez un effort clair."
+    },
+    {
+      "phraseId": "fr-speed-046",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Laissez la maîtrise guider."
+    },
+    {
+      "phraseId": "fr-speed-047",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Restez engagé et posé."
+    },
+    {
+      "phraseId": "fr-speed-048",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Gardez la sortie en équilibre."
+    },
+    {
+      "phraseId": "fr-speed-049",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Trouvez le flux dans cette portion."
+    },
+    {
+      "phraseId": "fr-speed-050",
+      "language": "fr",
+      "context": "SPEED",
+      "text": "Vous maîtrisez cette allure."
+    }
+  ]
+}

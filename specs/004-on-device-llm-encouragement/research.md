@@ -17,9 +17,9 @@
 
 ## Decision: Catalog organization and selection
 
-**Decision**: Store curated phrases as read-only entries indexed by language and eligible effort context. Select only an exact language/context match, applying the existing effort priority and refresh rules.
+**Decision**: Store curated phrases as read-only entries indexed by language and eligible effort context. Select only an exact language/context match, using bike-computer slope percentage, current or average speed, and effort duration. Apply effort-time priority, then slope, then speed, and preserve the refresh rules.
 
-**Rationale**: Deterministic selection is lightweight, testable, and does not misrepresent phrase lookup as language-model generation. If a match is unavailable, the widget must remain unobtrusive rather than use an unrelated phrase.
+**Rationale**: Deterministic selection is lightweight, testable, and does not misrepresent phrase lookup as language-model generation. Heart-rate data is intentionally outside the effort source model. If a match is unavailable, the widget must remain unobtrusive rather than use an unrelated phrase.
 
 ## Decision: Phrase validation
 

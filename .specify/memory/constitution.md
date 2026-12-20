@@ -1,8 +1,8 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 -> 1.1.0
+- Version change: 1.1.0 -> 1.2.0
 - Modified principles: none
-- Added sections: Connect IQ Platform Compliance principle
+- Added sections: Connect IQ Platform Compliance principle, README and Specification Synchronization principle
 - Removed sections: none
 - Deferred: none
 -->
@@ -45,6 +45,12 @@ target compatible devices, use supported SDK capabilities, respect platform memo
 constraints, and remain suitable for Garmin app submission. Platform guidance is authoritative
 at https://developer.garmin.com/connect-iq/overview/.
 
+### VII. README and Specification Synchronization
+Repository behavior, targets, setup commands, constraints, and user-facing scope that change in a
+feature specification MUST be reflected in `README.md` before implementation is complete. A change
+MUST update the specification, relevant design artifacts, and README together when they describe the
+same fact. The `.specify/scripts/bash/check-readme-sync.sh` script MUST pass before completion.
+
 ## Additional Constraints
 
 - Secrets and credentials MUST remain outside source control and MUST be loaded through the
@@ -84,4 +90,4 @@ Compliance MUST be reviewed for every specification and implementation change. R
 identify exceptions explicitly and provide a documented migration or remediation plan before
 approval.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 1.2.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-20
