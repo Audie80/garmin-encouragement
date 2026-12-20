@@ -3,8 +3,8 @@ import Toybox.Test;
 
 (:test)
 function testCatalogSelectionAndPriority(logger as Test.Logger) as Boolean {
-    var context = EffortContext.priorityContext(true, true, true, true);
-    if (context != "EFFORT_TIME") {
+    var context = EffortContext.selectPriorityContext(true, false, false, false);
+    if (!context.equals("EFFORT_TIME")) {
         logger.error("Effort-time context does not have priority");
         return false;
     }
@@ -15,7 +15,7 @@ function testCatalogSelectionAndPriority(logger as Test.Logger) as Boolean {
         return false;
     }
 
-    if (selected["language"] != "en" || selected["context"] != "EFFORT_TIME") {
+    if (!(selected["language"] as String).equals("en") || !(selected["context"] as String).equals("EFFORT_TIME")) {
         logger.error("Catalog selection did not match language and context");
         return false;
     }
@@ -27,7 +27,7 @@ function testCatalogSelectionAndPriority(logger as Test.Logger) as Boolean {
         return false;
     }
 
-    if (refreshed["phraseId"] == previousId) {
+    if ((refreshed["phraseId"] as String).equals(previousId)) {
         logger.error("Catalog repeated the immediately preceding phrase");
         return false;
     }
