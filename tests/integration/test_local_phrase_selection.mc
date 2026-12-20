@@ -4,7 +4,17 @@ import Toybox.Test;
 
 (:test)
 function testOfflineHighEffortPhraseSelection(logger as Test.Logger) as Boolean {
-    var catalog = Application.loadResource($.Rez.JsonData.PhraseCatalog) as Dictionary<String, Object>;
+    var catalogStatus = EncouragementCatalog.loadCatalog();
+    if (!catalogStatus.equals("READY") || !EncouragementCatalog.getStatus().equals("READY")) {
+        logger.error("Catalog loader state mismatch: load=" + catalogStatus + ", status=" + EncouragementCatalog.getStatus());
+        return false;
+    }
+
+    var catalog = EncouragementCatalog.getCatalog();
+    if (catalog == null) {
+        logger.error("Catalog loader returned no catalog data");
+        return false;
+    }
     if (catalog == null) {
         logger.error("Offline phrase catalog is unavailable");
         return false;
