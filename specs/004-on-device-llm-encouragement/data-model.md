@@ -16,7 +16,7 @@ Rules:
 
 - `phraseId`: stable identifier unique within the catalog
 - `language`: locale tag for the phrase
-- `context`: `HEART_RATE`, `SLOPE`, or `SPEED`
+- `context`: `EFFORT_TIME`, `SLOPE`, or `SPEED`
 - `text`: prewritten encouragement
 
 Rules:
@@ -26,16 +26,34 @@ Rules:
 
 ## Effort Context
 
-- `heartRateEligible`: boolean
+- `effortTimeEligible`: boolean
 - `slopeEligible`: boolean
 - `speedEligible`: boolean
-- `priorityContext`: `HEART_RATE`, `SLOPE`, `SPEED`, or `NONE`
+- `averageSpeedEligible`: boolean
+- `priorityContext`: `EFFORT_TIME`, `SLOPE`, `SPEED`, or `NONE`
 - `capturedAt`: monotonic timestamp
 
 Rules:
 - A context is valid for at most 5 seconds.
-- Priority is heart rate, then slope, then speed.
+- Priority is effort time, then slope, then speed.
+- The only eligible sources are bike-computer speed, average speed, effort duration, and slope percentage. Heart rate is excluded.
 - Normal effort produces no selection request.
+
+## Effort Threshold Profile
+
+- `profileName`: `low`, `standard`, `high`, or `custom`
+- `sustainedEffortDurationSeconds`: integer number of seconds
+- `slopeThresholdPercent`: number between 0 and 100
+- `currentSpeedThreshold`: positive number in bike-computer configured speed units
+- `averageSpeedThreshold`: positive number in bike-computer configured speed units
+- `averageSpeedWindowSeconds`: integer number of seconds
+
+Rules:
+- Supported duration choices are 30, 60, or 120 seconds.
+- Preset slope thresholds are 3%, 5%, and 8%; custom slope thresholds remain within 0% to 100%.
+- The default profile is `standard`, with 30 seconds and 5% slope as defaults.
+- Settings are stored locally through bike-computer application properties and are not transmitted.
+- Threshold settings may be edited while stopped or outside active workout mode.
 
 ## Selection Request
 

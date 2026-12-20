@@ -43,7 +43,7 @@ if (catalog.catalogVersion !== 1) {
 }
 
 const expectedLanguages = ['en', 'fr'];
-const expectedContexts = ['HEART_RATE', 'SLOPE', 'SPEED'];
+const expectedContexts = ['EFFORT_TIME', 'SLOPE', 'SPEED'];
 
 if (JSON.stringify(languages) !== JSON.stringify(expectedLanguages)) {
   fail(`packaged languages changed to ${languages.join(', ')}; update README.md`);

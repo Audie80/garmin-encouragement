@@ -6,7 +6,7 @@ Garmin Encouragement est un widget Garmin Connect IQ pour cyclistes. Il propose 
 
 L'application utilise un catalogue statique de phrases pré-rédigées et validées. La sélection dépend du contexte d'effort détecté et de la langue configurée sur l'appareil. Les trois contextes pris en charge sont :
 
-- `HEART_RATE` : effort élevé lié au rythme cardiaque
+- `EFFORT_TIME` : effort soutenu pendant une durée configurée
 - `SLOPE` : effort élevé lié à une pente
 - `SPEED` : effort élevé lié à la vitesse
 
@@ -16,7 +16,11 @@ Le catalogue contient actuellement 300 phrases :
 - Français (`fr`) : 50 phrases par contexte
 - `en` est la langue par défaut documentée
 
-La priorité des contextes est rythme cardiaque, pente, puis vitesse. Les phrases doivent correspondre exactement à la langue et au contexte demandés. Une phrase immédiatement précédente est évitée lorsqu'une autre entrée valide est disponible.
+La vitesse instantanée et la vitesse moyenne peuvent alimenter le contexte `SPEED`. La priorité des contextes est effort soutenu, pente, puis vitesse.
+
+### Configuration des seuils
+
+Le futur widget doit proposer les profils prédéfinis `low`, `standard` et `high`, ainsi qu’un profil `custom`. Les réglages couvrent la durée d’effort soutenu, le pourcentage de pente, la vitesse instantanée et la vitesse moyenne. Les durées disponibles sont 30, 60 et 120 secondes; les pentes prédéfinies sont 3 %, 5 % et 8 %. Les vitesses utilisent l’unité configurée sur le compteur. Les préférences sont locales, disponibles hors ligne et modifiables uniquement à l’arrêt ou hors entraînement actif. Toutes les données d'effort proviennent du compteur; la fréquence cardiaque n'est pas utilisée. Une phrase immédiatement précédente est évitée lorsqu'une autre entrée valide est disponible.
 
 Les données d'activité restent sur l'appareil. Le widget ne transmet ni mesure d'effort, ni identifiant de demande, ni texte sélectionné vers un service externe.
 
@@ -148,7 +152,7 @@ node -e '
 const fs = require("fs");
 const catalog = JSON.parse(fs.readFileSync("resources/jsonData/phrase-catalog.json", "utf8"));
 const languages = ["en", "fr"];
-const contexts = ["HEART_RATE", "SLOPE", "SPEED"];
+const contexts = ["EFFORT_TIME", "SLOPE", "SPEED"];
 if (catalog.catalogVersion !== 1 || catalog.phrases.length !== 300) process.exit(1);
 for (const language of languages) {
   for (const context of contexts) {
@@ -158,7 +162,7 @@ for (const language of languages) {
     if (matches.length !== 50) process.exit(1);
   }
 }
-console.log("catalog ok: 300 entries, en/fr x HEART_RATE/SLOPE/SPEED, 50 each");
+console.log("catalog ok: 300 entries, en/fr x EFFORT_TIME/SLOPE/SPEED, 50 each");
 '
 ```
 

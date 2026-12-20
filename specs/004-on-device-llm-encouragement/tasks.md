@@ -46,7 +46,7 @@
 ### Implementation for User Story 1
 
 - [ ] T013 [US1] Implement catalog loading and compatibility state in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseCatalog.catalogVersion`, `PhraseCatalog.phrases`, and `PhraseCatalog.status`
-- [ ] T014 [P] [US1] Implement eligible effort signals and priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.heartRateEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
+- [ ] T014 [P] [US1] Implement bike-computer-only eligible effort signals, configurable low/standard/high/custom thresholds, and effort priority in `src/EffortContext.mc` for `data-model.md` `EffortContext.effortTimeEligible`, `EffortContext.slopeEligible`, `EffortContext.speedEligible`, `EffortContext.averageSpeedEligible`, `EffortContext.priorityContext`, and `EffortContext.capturedAt`
 - [ ] T015 [US1] Implement exact language/context matching and selection requests in `src/EncouragementCatalog.mc` for `data-model.md` `PhraseEntry.phraseId`, `PhraseEntry.language`, `PhraseEntry.context`, `PhraseEntry.text`, `SelectionRequest.requestId`, `SelectionRequest.effortContext`, `SelectionRequest.language`, `SelectionRequest.displayLimit`, and `SelectionRequest.startedAt`
 - [ ] T016 [US1] Implement accepted selected-phrase records in `src/EncouragementValidator.mc` for `data-model.md` `SelectedEncouragement.phraseId`, `SelectedEncouragement.text`, `SelectedEncouragement.language`, `SelectedEncouragement.context`, `SelectedEncouragement.validationResult`, and `SelectedEncouragement.selectedAt`
 - [ ] T017 [US1] Wire eligible selection, accepted-phrase rendering, 60-second refresh, and non-repeat behavior into `src/Widget.mc`

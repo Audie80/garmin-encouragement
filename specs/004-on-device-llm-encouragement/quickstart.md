@@ -11,7 +11,7 @@
 
 The packaged catalog includes locale `en` as the default and locale `fr` as an additional supported language. Each language/context pair contains 50 entries:
 
-| Language | HEART_RATE | SLOPE | SPEED |
+| Language | EFFORT_TIME | SLOPE | SPEED |
 |---|---|---|---|
 | `en` (default) | 50 entries | 50 entries | 50 entries |
 | `fr` | 50 entries | 50 entries | 50 entries |
@@ -48,6 +48,15 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 4. If multiple effort signals are eligible, confirm the existing context priority is applied.
 5. Keep high effort continuously eligible and confirm the phrase refreshes no more than once per 60 seconds.
 6. Confirm the immediately preceding phrase is not repeated when another matching phrase is available.
+
+### Effort threshold configuration
+
+1. Open the widget settings and select `low`, `standard`, `high`, or `custom`.
+2. Confirm the standard defaults: 30 seconds of sustained effort and a 5% slope threshold.
+3. Verify the duration choices 30, 60, and 120 seconds.
+4. Verify the slope presets 3%, 5%, and 8%; confirm custom values remain from 0% through 100%.
+5. Configure positive current-speed and average-speed thresholds in the bike-computer speed unit.
+6. Confirm settings remain after restart, remain available offline, and can only be changed while stopped or outside active workout mode.
 
 ### Offline operation
 
