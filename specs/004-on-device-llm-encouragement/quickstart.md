@@ -7,6 +7,17 @@
 - Install the application on the Edge Explore simulator and, when available, the physical target device.
 - Use no network connection for offline validation.
 
+## Catalog Coverage
+
+The packaged catalog includes locale `en` as the default and locale `fr` as an additional supported language. Each language/context pair contains 50 entries:
+
+| Language | HEART_RATE | SLOPE | SPEED |
+|---|---|---|---|
+| `en` (default) | 50 entries | 50 entries | 50 entries |
+| `fr` | 50 entries | 50 entries | 50 entries |
+
+Every entry is a supportive prewritten phrase with no unsupported medical, health, or performance claim, shaming, or fear-based language. The catalog resource uses `catalogVersion: 1` and each entry has a unique `phraseId`.
+
 ## Run Scenarios
 
 ### Context and language selection
