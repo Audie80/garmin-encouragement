@@ -51,3 +51,23 @@ function testEffortContextBikeComputerSignals(logger as Test.Logger) as Boolean 
 
     return true;
 }
+
+(:test)
+function testWidgetRefreshInterval(logger as Test.Logger) as Boolean {
+    if (!Widget.shouldRefresh(60000, 0, true)) {
+        logger.error("Widget should refresh after 60 seconds");
+        return false;
+    }
+
+    if (Widget.shouldRefresh(59999, 0, true)) {
+        logger.error("Widget refreshed before 60 seconds");
+        return false;
+    }
+
+    if (!Widget.shouldRefresh(0, 0, false)) {
+        logger.error("Widget should select a first phrase");
+        return false;
+    }
+
+    return true;
+}

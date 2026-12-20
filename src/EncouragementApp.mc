@@ -11,8 +11,3 @@ class EncouragementApp extends Application.AppBase {
     }
 }
 
-class EncouragementView extends WatchUi.View {
-    public function initialize() {
-        View.initialize();
-    }
-}
