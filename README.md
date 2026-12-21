@@ -104,24 +104,15 @@ La compilation doit produire `build/offline-encouragement.prg`.
 
 ## Tester dans le simulateur
 
-### Créer une jungle de test
+### Compiler puis lancer les tests dans le simulateur
 
-Le fichier temporaire suivant doit exposer les sources de production et le test d'intégration :
-
-```text
-project.manifest = /chemin/absolu/vers/garmin-encouragement/manifest.xml
-base.sourcePath = /chemin/absolu/vers/garmin-encouragement/src;/chemin/absolu/vers/garmin-encouragement/tests/integration
-base.resourcePath = /chemin/absolu/vers/garmin-encouragement/resources
-```
-
-Dans ce dépôt, une copie locale peut être placée dans `build/test-monkey.jungle`.
-
-### Compiler puis lancer le test
+`test-monkey.jungle` inclut les sources de production ainsi que les tests unitaires
+et d'intégration.
 
 ```sh
 monkeyc \
   -d edgeexplore \
-  -f build/test-monkey.jungle \
+  -f test-monkey.jungle \
   -t \
   -o build/offline-encouragement-test.prg \
   -y build/developer-key.der \
@@ -131,11 +122,12 @@ connectiq
 monkeydo build/offline-encouragement-test.prg edgeexplore -t
 ```
 
-Le test d'intégration vérifie que :
+Les tests vérifient notamment que :
 
 - `Rez.JsonData.PhraseCatalog` peut être chargé
 - `catalogVersion` vaut `1`
 - le catalogue contient 300 phrases
+- une phrase apparaît dès le premier contexte éligible, disparaît après 10 secondes, puis le délai de 60 secondes commence
 
 ### Résultat attendu
 

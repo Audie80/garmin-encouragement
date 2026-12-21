@@ -54,28 +54,38 @@ function testEffortContextBikeComputerSignals(logger as Test.Logger) as Boolean 
 
 (:test)
 function testWidgetPhraseDisplayAndCooldown(logger as Test.Logger) as Boolean {
-    if (Widget.shouldHidePhrase(9999, 0)) {
+    if (!Widget.getPhraseAction(0, true, null, null).equals("SHOW")) {
+        logger.error("Widget should show the first eligible phrase immediately");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(9999, true, 0, null).equals("KEEP")) {
         logger.error("Widget hid the phrase before 10 seconds");
         return false;
     }
 
-    if (!Widget.shouldHidePhrase(10000, 0)) {
+    if (!Widget.getPhraseAction(10000, true, 0, null).equals("HIDE")) {
         logger.error("Widget did not hide the phrase after 10 seconds");
         return false;
     }
 
-    if (Widget.canShowNextPhrase(74999, 15000)) {
+    if (!Widget.getPhraseAction(10000, true, null, 10000).equals("WAIT")) {
+        logger.error("Widget did not start its cooldown when hiding the phrase");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(69999, true, null, 10000).equals("WAIT")) {
         logger.error("Widget showed a phrase before 60 seconds after hiding");
         return false;
     }
 
-    if (!Widget.canShowNextPhrase(75000, 15000)) {
-        logger.error("Widget did not restart the cooldown when the phrase was hidden");
+    if (!Widget.getPhraseAction(70000, true, null, 10000).equals("SHOW")) {
+        logger.error("Widget did not show a new phrase after the post-hide cooldown");
         return false;
     }
 
-    if (!Widget.canShowNextPhrase(0, null)) {
-        logger.error("Widget should show the first eligible phrase immediately");
+    if (!Widget.getPhraseAction(10000, false, 0, null).equals("RESET")) {
+        logger.error("Widget did not reset the phrase schedule when effort ended");
         return false;
     }
 
