@@ -26,7 +26,7 @@ The original LLM feasibility investigation is complete: the official Connect IQ 
 
 **Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, configured language, contextual eligibility, 10-second phrase display followed by a 60-second cooldown starting when the phrase is hidden, and locally stored configurable effort profiles. Eligible effort signals are bike-computer slope percentage, current or average speed, and effort duration only; heart rate is excluded.
 
-**Scale/Scope**: One packaged phrase catalog, one deterministic selector, effort-context input, and phrase validation before display
+**Scale/Scope**: One packaged phrase catalog, one pseudo-random selector constrained by exact language/context matches, effort-context input, and phrase validation before display
 
 ## Constitution Check
 
@@ -36,7 +36,7 @@ The original LLM feasibility investigation is complete: the official Connect IQ 
 - II. Privacy and Data Minimization: Pass. The catalog is static; activity context remains local and is not persisted.
 - III. Correctness and Testable Behavior: Pass in plan. Focused tests cover selection, validation, no-match, and failure paths.
 - IV. Reliable and Accessible Integration: Pass. Missing, invalid, or unsupported catalog entries result in no phrase and leave the workout screen usable.
-- V. Simplicity and Maintainability: Pass. A static catalog and deterministic selector replace an unsupported inference dependency.
+- V. Simplicity and Maintainability: Pass. A static catalog and lightweight pseudo-random selection replace an unsupported inference dependency.
 - VI. Garmin Connect IQ Compliance: Pass in design. The target uses documented Connect IQ APIs and static JSON resources available at API level 3.1.
 
 ## Post-Design Constitution Re-check

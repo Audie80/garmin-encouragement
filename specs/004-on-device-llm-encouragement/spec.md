@@ -31,6 +31,7 @@ A cyclist receives a short, supportive phrase selected from a phrase library pac
 2. **Given** the bike computer has no internet connection, **When** a phrase is selected, **Then** the feature remains available without contacting an external service.
 3. **Given** a phrase is displayed, **When** it is checked, **Then** it matches the configured language and eligible effort context and fits the supported display length.
 4. **Given** high effort remains eligible, **When** a phrase has been displayed for 10 seconds and then hidden for 60 seconds, **Then** the next matching phrase may appear without repeating the immediately preceding phrase when another matching phrase is available.
+5. **Given** multiple valid phrases match the first eligible effort context, **When** the first phrase is selected after app startup, **Then** selection is pseudo-random rather than fixed to the first catalog entry.
 
 ### User Story 2 - Use the Feature Without Usage Fees (Priority: P2)
 
@@ -95,6 +96,7 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **FR-019**: Configurable current-speed and average-speed thresholds MUST use the bike-computer configured speed unit and positive values. Predefined profile values of 20, 25, and 30 km/h MUST be converted to the configured unit before use. Average speed MUST be the bike-computer value for the entire current ride, without a shorter moving window.
 - **FR-020**: Effort threshold settings MUST be stored locally and remain available offline without an account or network service.
 - **FR-021**: Threshold settings SHOULD be editable only while stopped or outside active workout mode.
+- **FR-022**: The application MUST select a pseudo-random phrase from the valid entries matching the configured language and effort context, so the first phrase is not fixed to catalog order. It MUST avoid the immediately preceding phrase when another valid match exists.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -127,8 +129,9 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - The implementation MUST NOT depend on or infer a heart-rate source.
 - The default effort profile is `standard`; its defaults are 60 seconds of sustained effort, 5% slope, and 25 km/h for both current-speed and whole-ride average-speed thresholds.
 - Threshold preferences are local application properties and are not transmitted or persisted as personal activity history. Average-speed eligibility uses the whole-ride average supplied by the bike computer.
-- Phrases are included in the application package as static local resources; phrase selection is deterministic and does not involve inference.
+- Phrases are included in the application package as static local resources; phrase selection is pseudo-random among valid exact matches and does not involve inference.
 - Only languages with a packaged catalog are supported. If the configured language is not packaged, the widget displays no encouragement rather than falling back to another language.
 - The contextual effort specification defines eligibility, context priority, and refresh interval.
 - Catalog entries are reviewed as supportive content before packaging and checked at runtime for structural, language, context, and display constraints.
 - If acceptable local selection is unavailable, the widget remains unobtrusive and does not substitute remotely generated text.
+- Phrase choice is pseudo-random within the exact valid language/context matches; effort eligibility, context priority, and phrase validation remain rule-based.

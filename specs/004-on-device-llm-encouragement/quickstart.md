@@ -48,6 +48,7 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 4. If multiple effort signals are eligible, confirm the existing context priority is applied.
 5. Keep high effort continuously eligible; confirm each phrase disappears after 10 seconds and the next phrase does not appear until 60 seconds after the previous phrase disappeared.
 6. Confirm the immediately preceding phrase is not repeated when another matching phrase is available.
+7. Repeat the first eligible `SPEED` selection across several app launches and confirm it is not fixed to the first catalog entry.
 
 ### Effort threshold configuration
 

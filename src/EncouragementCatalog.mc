@@ -1,10 +1,12 @@
 import Toybox.Application;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 
 module EncouragementCatalog {
     var status = "UNLOADED";
     var catalog = null;
+    var randomSeeded = false;
 
     function loadCatalog() as String {
         if (status.equals("READY")) {
@@ -46,6 +48,13 @@ module EncouragementCatalog {
         return catalog as Dictionary<String, Object>?;
     }
 
+    function seedRandomGenerator() as Void {
+        if (!randomSeeded) {
+            Math.srand(System.getTimer());
+            randomSeeded = true;
+        }
+    }
+
     function createSelectionRequest(requestId as String, effortContext as String, language as String, displayLimit as Number) as Dictionary<String, Object> {
         return {
             "requestId" => requestId,
@@ -64,6 +73,7 @@ module EncouragementCatalog {
         var data = catalog as Dictionary<String, Object>;
         var phrases = data["phrases"] as Array<Dictionary<String, Object>>;
         var matches = new [0] as Array<Dictionary<String, Object>>;
+        var previousMatch = null;
 
         for (var i = 0; i < phrases.size(); i++) {
             var phrase = phrases[i] as Dictionary<String, Object>;
@@ -80,7 +90,8 @@ module EncouragementCatalog {
             }
 
             var phraseId = phrase["phraseId"] as String;
-            if (previousPhraseId != null && phraseId.equals(previousPhraseId) && matches.size() == 0) {
+            if (previousPhraseId != null && phraseId.equals(previousPhraseId)) {
+                previousMatch = phrase;
                 continue;
             }
 
@@ -88,20 +99,13 @@ module EncouragementCatalog {
         }
 
         if (matches.size() == 0) {
-            return null;
-        }
-
-        var first = matches[0] as Dictionary<String, Object>;
-        if (previousPhraseId != null) {
-            for (var j = 0; j < matches.size(); j++) {
-                var candidate = matches[j] as Dictionary<String, Object>;
-                var candidateId = candidate["phraseId"] as String;
-                if (!candidateId.equals(previousPhraseId)) {
-                    return candidate;
-                }
+            if (previousMatch == null) {
+                return null;
             }
+            return previousMatch as Dictionary<String, Object>;
         }
 
-        return first;
+        seedRandomGenerator();
+        return matches[Math.rand() % matches.size()];
     }
 }

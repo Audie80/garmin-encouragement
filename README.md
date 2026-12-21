@@ -4,7 +4,7 @@
 
 Garmin Encouragement est un widget Garmin Connect IQ pour cyclistes. Il propose des encouragements locaux pendant les périodes d'effort élevé, sans modèle de langage, sans accès réseau et sans service payant.
 
-L'application utilise un catalogue statique de phrases pré-rédigées et validées. La sélection dépend du contexte d'effort détecté et de la langue configurée sur l'appareil. Les trois contextes pris en charge sont :
+L'application utilise un catalogue statique de phrases pré-rédigées et validées. Une phrase est choisie pseudo-aléatoirement parmi les entrées valides du contexte détecté et de la langue configurée sur l'appareil. Les trois contextes pris en charge sont :
 
 - `EFFORT_TIME` : effort soutenu pendant une durée configurée
 - `SLOPE` : effort élevé lié à une pente

@@ -17,9 +17,9 @@
 
 ## Decision: Catalog organization and selection
 
-**Decision**: Store curated phrases as read-only entries indexed by language and eligible effort context. Select only an exact language/context match, using bike-computer slope percentage, current or average speed, and effort duration. Apply effort-time priority, then slope, then speed, and preserve the refresh rules.
+**Decision**: Store curated phrases as read-only entries indexed by language and eligible effort context. Select a pseudo-random valid entry from the exact language/context matches, seeding the SDK random generator once per app process with the current system timer. Exclude the immediately previous phrase when another valid match exists. Determine effort context using bike-computer slope percentage, current or average speed, and effort duration; apply effort-time priority, then slope, then speed.
 
-**Rationale**: Deterministic selection is lightweight, testable, and does not misrepresent phrase lookup as language-model generation. Heart-rate data is intentionally outside the effort source model. If a match is unavailable, the widget must remain unobtrusive rather than use an unrelated phrase.
+**Rationale**: Pseudo-random selection varies the first phrase across app launches while remaining lightweight and testable; it does not misrepresent phrase lookup as language-model generation. Heart-rate data is intentionally outside the effort source model. If a match is unavailable, the widget must remain unobtrusive rather than use an unrelated phrase.
 
 ## Decision: Phrase validation
 
@@ -40,7 +40,7 @@
 - `Application.DynamicResource` is documented only since API level 6.0.3; its documented resource types are images, audio, and persisted content. It is not available on the Edge Explore's API level 3.1 profile and is not a model inference API.
 - No Garmin-supported model format, model weights loader, inference execution API, or on-device LLM runtime was identified.
 
-**Decision**: Do not implement or claim on-device LLM generation. Implement a static local phrase catalog and deterministic selector instead. Verify package size, memory use, and selection latency on the target device.
+**Decision**: Do not implement or claim on-device LLM generation. Implement a static local phrase catalog and a locally seeded pseudo-random selector instead. Verify package size, memory use, and selection latency on the target device.
 
 **Official references**:
 - [Connect IQ Resources](https://developer.garmin.com/connect-iq/core-topics/resources/)

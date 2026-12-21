@@ -40,3 +40,31 @@ function testCatalogSelectionAndPriority(logger as Test.Logger) as Boolean {
 
     return true;
 }
+
+(:test)
+function testInitialPhraseSelectionIsNotFixed(logger as Test.Logger) as Boolean {
+    var firstPhraseId = null;
+    var foundDifferentPhrase = false;
+
+    for (var i = 0; i < 20; i++) {
+        var selected = EncouragementCatalog.selectPhrase("en", "SPEED", null, 48);
+        if (selected == null) {
+            logger.error("No English SPEED phrase was selected");
+            return false;
+        }
+
+        var phraseId = selected["phraseId"] as String;
+        if (firstPhraseId == null) {
+            firstPhraseId = phraseId;
+        } else if (!phraseId.equals(firstPhraseId)) {
+            foundDifferentPhrase = true;
+        }
+    }
+
+    if (!foundDifferentPhrase) {
+        logger.error("Initial phrase selection always returned the same SPEED phrase");
+        return false;
+    }
+
+    return true;
+}
