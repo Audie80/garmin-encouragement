@@ -102,6 +102,26 @@ monkeyc \
 
 La compilation doit produire `build/offline-encouragement.prg`.
 
+### Tester l'affichage avec une activité simulée
+
+Ce binaire de test séparé injecte une vitesse actuelle et moyenne de 8 m/s
+(28,8 km/h) et 10 secondes d'activité. Il doit afficher une phrase du contexte
+`SPEED`, même si le simulateur ne fournit aucune donnée d'activité. Le widget de
+production n'utilise pas ces valeurs simulées.
+
+```sh
+monkeyc \
+  -d edgeexplore \
+  -f simulator-test.jungle \
+  -o build/offline-encouragement-simulator-test.prg \
+  -y build/developer-key.der \
+  -l 2
+
+monkeydo build/offline-encouragement-simulator-test.prg edgeexplore
+```
+
+Le pied de l'écran indique `TEST` lorsque ces données simulées sont actives.
+
 ## Tester dans le simulateur
 
 ### Créer une jungle de test

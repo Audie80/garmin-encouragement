@@ -1,3 +1,4 @@
+import Toybox.Activity;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
@@ -16,9 +17,14 @@ class EncouragementView extends WatchUi.View {
     private var _phrase as String?;
     private var _previousPhraseId as String?;
     private var _lastRefreshAt as Number = 0;
+    private var _useSimulatedActivity as Boolean = false;
 
     public function initialize() {
         View.initialize();
+    }
+
+    public function setSimulatedActivity(enabled as Boolean) as Void {
+        _useSimulatedActivity = enabled;
     }
 
     public function onUpdate(dc as Dc) as Void {
@@ -39,10 +45,63 @@ class EncouragementView extends WatchUi.View {
                 Graphics.TEXT_JUSTIFY_CENTER
             );
         }
+
+        drawActivityDiagnostics(dc);
+    }
+
+    private function drawActivityDiagnostics(dc as Dc) as Void {
+        var currentSpeedText = "--";
+        var averageSpeedText = "--";
+        var elapsedTimeText = "--";
+
+        if (_useSimulatedActivity) {
+            currentSpeedText = "8.0";
+            averageSpeedText = "8.0";
+            elapsedTimeText = "10";
+        } else {
+            var info = Activity.getActivityInfo();
+            if (info != null) {
+                if (info.currentSpeed != null) {
+                    currentSpeedText = info.currentSpeed.toString();
+                }
+                if (info.averageSpeed != null) {
+                    averageSpeedText = info.averageSpeed.toString();
+                }
+                if (info.elapsedTime instanceof Number) {
+                    elapsedTimeText = (info.elapsedTime / 1000).toString();
+                }
+            }
+        }
+
+        var modeText = "";
+        if (_useSimulatedActivity) {
+            modeText = "  TEST";
+        }
+
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);
+        dc.drawText(
+            4,
+            dc.getHeight() - 24,
+            Graphics.FONT_XTINY,
+            "Now " + currentSpeedText + " m/s  Avg " + averageSpeedText + " m/s",
+            Graphics.TEXT_JUSTIFY_LEFT
+        );
+        dc.drawText(
+            4,
+            dc.getHeight() - 12,
+            Graphics.FONT_XTINY,
+            "Time " + elapsedTimeText + "s  Context " + EffortContext.priorityContext + modeText,
+            Graphics.TEXT_JUSTIFY_LEFT
+        );
     }
 
     private function refreshEncouragement() as Void {
-        var context = EffortContext.updateFromActivity(null);
+        var context = "NONE";
+        if (_useSimulatedActivity) {
+            context = EffortContext.evaluate(null, 8.0, 8.0, 10);
+        } else {
+            context = EffortContext.updateFromActivity(null);
+        }
         if (context.equals("NONE")) {
             _phrase = null;
             return;
