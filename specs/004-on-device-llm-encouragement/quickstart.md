@@ -46,7 +46,7 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 2. Produce an eligible high-effort context.
 3. Confirm a prewritten phrase matching the configured language and selected effort context appears within 2 seconds.
 4. If multiple effort signals are eligible, confirm the existing context priority is applied.
-5. Keep high effort continuously eligible and confirm the phrase refreshes no more than once per 60 seconds.
+5. Keep high effort continuously eligible; confirm each phrase disappears after 10 seconds and the next phrase does not appear until 60 seconds after the previous phrase disappeared.
 6. Confirm the immediately preceding phrase is not repeated when another matching phrase is available.
 
 ### Effort threshold configuration

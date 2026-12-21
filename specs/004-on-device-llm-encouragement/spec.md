@@ -30,7 +30,7 @@ A cyclist receives a short, supportive phrase selected from a phrase library pac
 1. **Given** a compatible bike computer has the application installed and high effort is detected, **When** an encouragement is due, **Then** a matching prewritten phrase is selected from the on-device library.
 2. **Given** the bike computer has no internet connection, **When** a phrase is selected, **Then** the feature remains available without contacting an external service.
 3. **Given** a phrase is displayed, **When** it is checked, **Then** it matches the configured language and eligible effort context and fits the supported display length.
-4. **Given** high effort remains eligible, **When** the refresh interval elapses, **Then** the displayed phrase may change without repeating the immediately preceding phrase when another matching phrase is available.
+4. **Given** high effort remains eligible, **When** a phrase has been displayed for 10 seconds and then hidden for 60 seconds, **Then** the next matching phrase may appear without repeating the immediately preceding phrase when another matching phrase is available.
 
 ### User Story 2 - Use the Feature Without Usage Fees (Priority: P2)
 
@@ -86,7 +86,7 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **FR-010**: The phrase library and selection MUST respect the supported device's available memory, storage, processing, and battery constraints.
 - **FR-011**: The application MUST NOT send effort measurements, selected phrases, or other personal activity data to an external service.
 - **FR-012**: The application MUST make clear to users that encouragement uses prewritten phrases stored locally and does not require a paid service.
-- **FR-013**: While high effort remains eligible, the application MUST respect the contextual refresh interval and MUST avoid immediately repeating a phrase when another valid phrase is available.
+- **FR-013**: While high effort remains eligible, the application MUST display each phrase for no more than 10 seconds, begin a 60-second cooldown when that phrase is hidden, and MUST avoid immediately repeating a phrase when another valid phrase is available.
 - **FR-014**: Effort eligibility MUST be derived only from bike-computer data: slope percentage, current speed, average speed, or sustained effort duration.
 - **FR-015**: Heart-rate data MUST NOT trigger, select, validate, or prioritize encouragement.
 - **FR-016**: Effort thresholds MUST support low, standard, and high predefined profiles plus a custom profile. The low profile MUST use a 3% slope threshold, 20 km/h, and 120 seconds; standard MUST use 5%, 25 km/h, and 60 seconds; high MUST use 8%, 30 km/h, and 30 seconds.

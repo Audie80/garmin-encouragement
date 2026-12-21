@@ -2,24 +2,32 @@ import Toybox.Activity;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
+import Toybox.Timer;
 import Toybox.WatchUi;
 
 module Widget {
-    function shouldRefresh(now as Number, lastRefreshAt as Number, hasPhrase as Boolean) as Boolean {
-        if (!hasPhrase) {
+    function shouldHidePhrase(now as Number, phraseShownAt as Number) as Boolean {
+        return now - phraseShownAt >= 10000;
+    }
+
+    function canShowNextPhrase(now as Number, previousPhraseHiddenAt as Number?) as Boolean {
+        if (previousPhraseHiddenAt == null) {
             return true;
         }
-        return now - lastRefreshAt >= 60000;
+        return now - previousPhraseHiddenAt >= 60000;
     }
 }
 
 class EncouragementView extends WatchUi.View {
     private var _phrase as String?;
     private var _previousPhraseId as String?;
-    private var _lastRefreshAt as Number = 0;
+    private var _phraseShownAt as Number = 0;
+    private var _previousPhraseHiddenAt as Number?;
+    private var _phraseTimer as Timer.Timer;
 
     public function initialize() {
         View.initialize();
+        _phraseTimer = new Timer.Timer();
     }
 
     public function onUpdate(dc as Dc) as Void {
@@ -42,6 +50,10 @@ class EncouragementView extends WatchUi.View {
         }
 
         drawActivityDiagnostics(dc);
+    }
+
+    public function onPhraseTimer() as Void {
+        WatchUi.requestUpdate();
     }
 
     private function drawActivityDiagnostics(dc as Dc) as Void {
@@ -81,13 +93,28 @@ class EncouragementView extends WatchUi.View {
 
     private function refreshEncouragement() as Void {
         var context = EffortContext.updateFromActivity(null);
+        var now = System.getTimer();
         if (context.equals("NONE")) {
             _phrase = null;
+            _phraseShownAt = 0;
+            _previousPhraseHiddenAt = null;
+            _phraseTimer.stop();
             return;
         }
 
-        var now = System.getTimer();
-        if (!Widget.shouldRefresh(now, _lastRefreshAt, _phrase != null)) {
+        if (_phrase != null) {
+            if (!Widget.shouldHidePhrase(now, _phraseShownAt)) {
+                return;
+            }
+
+            _phrase = null;
+            _phraseShownAt = 0;
+            _previousPhraseHiddenAt = now;
+            _phraseTimer.start(method(:onPhraseTimer), 60000, false);
+            return;
+        }
+
+        if (!Widget.canShowNextPhrase(now, _previousPhraseHiddenAt)) {
             return;
         }
 
@@ -117,7 +144,8 @@ class EncouragementView extends WatchUi.View {
         var phraseId = validated["phraseId"] as String;
         _phrase = text;
         _previousPhraseId = phraseId;
-        _lastRefreshAt = now;
+        _phraseShownAt = now;
+        _phraseTimer.start(method(:onPhraseTimer), 10000, false);
     }
 
     private function getConfiguredLanguage() as String {

@@ -53,19 +53,29 @@ function testEffortContextBikeComputerSignals(logger as Test.Logger) as Boolean 
 }
 
 (:test)
-function testWidgetRefreshInterval(logger as Test.Logger) as Boolean {
-    if (!Widget.shouldRefresh(60000, 0, true)) {
-        logger.error("Widget should refresh after 60 seconds");
+function testWidgetPhraseDisplayAndCooldown(logger as Test.Logger) as Boolean {
+    if (Widget.shouldHidePhrase(9999, 0)) {
+        logger.error("Widget hid the phrase before 10 seconds");
         return false;
     }
 
-    if (Widget.shouldRefresh(59999, 0, true)) {
-        logger.error("Widget refreshed before 60 seconds");
+    if (!Widget.shouldHidePhrase(10000, 0)) {
+        logger.error("Widget did not hide the phrase after 10 seconds");
         return false;
     }
 
-    if (!Widget.shouldRefresh(0, 0, false)) {
-        logger.error("Widget should select a first phrase");
+    if (Widget.canShowNextPhrase(74999, 15000)) {
+        logger.error("Widget showed a phrase before 60 seconds after hiding");
+        return false;
+    }
+
+    if (!Widget.canShowNextPhrase(75000, 15000)) {
+        logger.error("Widget did not restart the cooldown when the phrase was hidden");
+        return false;
+    }
+
+    if (!Widget.canShowNextPhrase(0, null)) {
+        logger.error("Widget should show the first eligible phrase immediately");
         return false;
     }
 

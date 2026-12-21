@@ -24,7 +24,7 @@ The original LLM feasibility investigation is complete: the official Connect IQ 
 
 **Performance Goals**: At least 95% of eligible requests with a matching phrase display an accepted result within 2 seconds; selection must not block normal widget drawing
 
-**Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, configured language, contextual eligibility, 60-second refresh behavior, and locally stored configurable effort profiles. Eligible effort signals are bike-computer slope percentage, current or average speed, and effort duration only; heart rate is excluded.
+**Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, configured language, contextual eligibility, 10-second phrase display followed by a 60-second cooldown starting when the phrase is hidden, and locally stored configurable effort profiles. Eligible effort signals are bike-computer slope percentage, current or average speed, and effort duration only; heart rate is excluded.
 
 **Scale/Scope**: One packaged phrase catalog, one deterministic selector, effort-context input, and phrase validation before display
 

@@ -173,7 +173,7 @@ console.log("catalog ok: 300 entries, en/fr x EFFORT_TIME/SLOPE/SPEED, 50 each")
 3. Produire un contexte d'effort éligible.
 4. Vérifier qu'une phrase correspondante apparaît en moins de deux secondes.
 5. Vérifier la priorité du contexte lorsque plusieurs signaux sont actifs.
-6. Vérifier le rafraîchissement limité à 60 secondes.
+6. Vérifier que chaque phrase disparaît après 10 secondes et que le délai de 60 secondes avant la suivante commence lorsqu'elle disparaît.
 7. Vérifier qu'une même phrase consécutive n'est pas répétée lorsqu'une alternative existe.
 8. Vérifier qu'une langue ou une correspondance absente ne provoque aucun remplacement dans une autre langue ou catégorie.
 
