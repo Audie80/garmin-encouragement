@@ -87,27 +87,57 @@ openssl pkcs8 -topk8 -inform PEM -outform DER \
 
 Le fichier `*.der` est un artefact local. Ne le partagez pas et ne l'ajoutez pas au dépôt.
 
-## Construire pour Edge Explore
+## Tester manuellement l'interface du simulateur
 
-Depuis la racine du dépôt :
+Cette procédure lance le binaire de production dans le simulateur. Elle nécessite
+deux terminaux : le premier sert à compiler et à garder le simulateur ouvert; le
+second charge l'application.
+
+### Terminal 1 — compiler et lancer le simulateur
+
+Depuis la racine du dépôt, compiler le binaire de production :
 
 ```sh
 monkeyc \
   -d edgeexplore \
   -f monkey.jungle \
   -o build/offline-encouragement.prg \
-  -y build/developer-key.der \
-  -l 2
+  -y build/developer-key.der
 ```
 
-La compilation doit produire `build/offline-encouragement.prg`.
+Une fois la compilation terminée, lancer le simulateur dans le même terminal et
+le laisser ouvert :
 
-## Tester dans le simulateur
+```sh
+connectiq
+```
 
-### Compiler puis lancer les tests dans le simulateur
+### Terminal 2 — charger le binaire dans le simulateur
+
+Dans un autre terminal, depuis la racine du dépôt, exécuter :
+
+```sh
+monkeydo build/offline-encouragement.prg edgeexplore
+```
+
+### Manipulation des menus de l'interface du simulateur
+
+Le simulateur s'ouvre dans une nouvelle fenêtre, avec un visuel du compteur Edge Explore et le widget ouvert et vide.
+
+Via le menu Settings->Language choisir la langue de l'interface, par exemple French.
+
+Via le menu simulation->Activity Data sélectionner un fichier GPX valide (avec des données de vitesse instantanée élevées).
+
+Lancer la lecture du fichier GPX.
+
+Le widget va alors afficher des phrases d'encouragement si les conditions d'effort sont remplies.
+
+## Exécuter les tests automatisés
 
 `test-monkey.jungle` inclut les sources de production ainsi que les tests unitaires
-et d'intégration.
+et d'intégration. Ces tests sont distincts du lancement manuel de l'interface.
+
+Dans le premier terminal, compiler le binaire de test puis lancer le simulateur :
 
 ```sh
 monkeyc \
@@ -115,10 +145,14 @@ monkeyc \
   -f test-monkey.jungle \
   -t \
   -o build/offline-encouragement-test.prg \
-  -y build/developer-key.der \
-  -l 2
+  -y build/developer-key.der
 
 connectiq
+```
+
+Dans un second terminal, exécuter les tests :
+
+```sh
 monkeydo build/offline-encouragement-test.prg edgeexplore -t
 ```
 
@@ -129,10 +163,10 @@ Les tests vérifient notamment que :
 - le catalogue contient 300 phrases
 - une phrase apparaît dès le premier contexte éligible, disparaît après 10 secondes, puis le délai de 60 secondes commence
 
-### Résultat attendu
+Résultat attendu :
 
 ```text
-PASSED (passed=1, failed=0, errors=0)
+PASSED (passed=13, failed=0, errors=0)
 ```
 
 ## Valider le catalogue
