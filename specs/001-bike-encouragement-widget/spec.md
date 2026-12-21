@@ -21,7 +21,7 @@ A cyclist opens the widget while a workout is active and sees a short, positive 
 **Acceptance Scenarios**:
 
 1. **Given** the bike computer is showing an active cycling workout, **When** the cyclist opens the encouragement widget, **Then** one short encouragement phrase is visible on the screen.
-2. **Given** the widget is open during a ride, **When** the cyclist continues riding, **Then** the encouragement remains visible and unobstructed.
+2. **Given** the widget is open during a ride, **When** an encouragement appears, **Then** it remains visible for no more than 10 seconds and is unobstructed.
 
 ---
 
@@ -35,7 +35,7 @@ A cyclist keeps the widget open through a longer ride and sees different encoura
 
 **Acceptance Scenarios**:
 
-1. **Given** the widget is open, **When** it reaches the configured phrase rotation interval, **Then** a different encouragement phrase replaces the current phrase.
+1. **Given** the widget is open, **When** a phrase has been hidden for 60 seconds and high effort remains eligible, **Then** a different encouragement phrase appears.
 2. **Given** several phrases are available, **When** a rotation occurs, **Then** the widget does not repeat the immediately previous phrase.
 
 ---
@@ -75,7 +75,7 @@ A cyclist opens or observes the widget when encouragement is temporarily unavail
 - **FR-007**: The widget MUST return to normal encouragement automatically when phrase availability is restored.
 - **FR-008**: Encouragement content MUST be supportive and MUST NOT make unsupported health, performance, or medical claims.
 - **FR-009**: The widget MUST avoid displaying sensitive user information or credentials.
-- **FR-010**: The widget MUST keep the most recently available encouragement visible without falsely presenting stale content as live data.
+- **FR-010**: The widget MUST hide each encouragement phrase after 10 seconds and MUST NOT present an expired phrase as current.
 - **FR-011**: The widget MUST provide a clear visual state when there is no active cycling workout.
 - **FR-012**: The widget MUST handle repeated opening and closing without losing its ability to display encouragement.
 - **FR-013**: Encouragement phrases MUST use the language configured in the bike-computer settings.

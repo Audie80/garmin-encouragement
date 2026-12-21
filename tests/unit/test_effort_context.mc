@@ -1,3 +1,4 @@
+import Toybox.Activity;
 import Toybox.Lang;
 import Toybox.Test;
 
@@ -53,19 +54,93 @@ function testEffortContextBikeComputerSignals(logger as Test.Logger) as Boolean 
 }
 
 (:test)
-function testWidgetRefreshInterval(logger as Test.Logger) as Boolean {
-    if (!Widget.shouldRefresh(60000, 0, true)) {
-        logger.error("Widget should refresh after 60 seconds");
+function testActivityDurationAndAverageSpeedFallbacks(logger as Test.Logger) as Boolean {
+    var duration = EffortContext.getActivityDurationMilliseconds(120000, 180000);
+    if (duration != 120000) {
+        logger.error("Activity duration did not prefer the active timer");
         return false;
     }
 
-    if (Widget.shouldRefresh(59999, 0, true)) {
-        logger.error("Widget refreshed before 60 seconds");
+    duration = EffortContext.getActivityDurationMilliseconds(0, 180000);
+    if (duration != 180000) {
+        logger.error("Activity duration did not fall back to elapsed time");
         return false;
     }
 
-    if (!Widget.shouldRefresh(0, 0, false)) {
-        logger.error("Widget should select a first phrase");
+    var averageSpeed = EffortContext.resolveAverageSpeed(8.5, 720.0, 120000, 180000);
+    if (averageSpeed != 8.5) {
+        logger.error("Available SDK average speed was not preserved");
+        return false;
+    }
+
+    averageSpeed = EffortContext.resolveAverageSpeed(null, 720.0, 120000, null);
+    if (averageSpeed == null || averageSpeed != 6.0) {
+        logger.error("Average speed was not derived from distance and active timer");
+        return false;
+    }
+
+    averageSpeed = EffortContext.resolveAverageSpeed(null, null, null, null);
+    if (averageSpeed != null) {
+        logger.error("Average speed was invented without distance or time data");
+        return false;
+    }
+
+    averageSpeed = EffortContext.resolveAverageSpeed(0.0, null, 0, 0);
+    if (averageSpeed != null) {
+        logger.error("Zero average speed without an active duration was treated as available");
+        return false;
+    }
+
+    return true;
+}
+
+(:test)
+function testActivityTimerStateLabels(logger as Test.Logger) as Boolean {
+    if (!Widget.getActivityTimerStateText(Activity.TIMER_STATE_ON).equals("ON")) {
+        logger.error("Running activity timer was not identified");
+        return false;
+    }
+    if (!Widget.getActivityTimerStateText(Activity.TIMER_STATE_OFF).equals("OFF")) {
+        logger.error("Inactive activity timer was not identified");
+        return false;
+    }
+    return true;
+}
+
+(:test)
+function testWidgetPhraseDisplayAndCooldown(logger as Test.Logger) as Boolean {
+    if (!Widget.getPhraseAction(0, true, null, null).equals("SHOW")) {
+        logger.error("Widget should show the first eligible phrase immediately");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(9999, true, 0, null).equals("KEEP")) {
+        logger.error("Widget hid the phrase before 10 seconds");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(10000, true, 0, null).equals("HIDE")) {
+        logger.error("Widget did not hide the phrase after 10 seconds");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(10000, true, null, 10000).equals("WAIT")) {
+        logger.error("Widget did not start its cooldown when hiding the phrase");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(69999, true, null, 10000).equals("WAIT")) {
+        logger.error("Widget showed a phrase before 60 seconds after hiding");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(70000, true, null, 10000).equals("SHOW")) {
+        logger.error("Widget did not show a new phrase after the post-hide cooldown");
+        return false;
+    }
+
+    if (!Widget.getPhraseAction(10000, false, 0, null).equals("RESET")) {
+        logger.error("Widget did not reset the phrase schedule when effort ended");
         return false;
     }
 

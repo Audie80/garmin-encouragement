@@ -15,7 +15,7 @@
 - Q: How long should one encouragement stay visible? → A: Refresh on interval: hide briefly and show a different phrase periodically
 - Q: When multiple signals indicate high effort, which phrase context should be displayed? → A: Effort-time priority, then slope, then speed
 - Q: How long may a sensor reading be reused before it is considered stale? → A: 5 seconds
-- Q: How often should a new encouragement appear while high effort continues? → A: Every 60 seconds
+- Q: How should encouragement rotate while high effort continues? → A: Show each phrase for 10 seconds, then wait 60 seconds from its removal before showing another.
 - Q: How should the cyclist configure effort thresholds? → A: Use a predefined intensity profile or custom local settings for duration, slope, speed, and average speed
 
 ## User Scenarios & Testing *(mandatory)*
@@ -86,8 +86,8 @@ A cyclist briefly increases speed or sustains a high-effort period for the confi
 - **FR-005**: The widget MUST identify high effort duration when the bike-computer effort timer reaches the configured sustained-effort duration while the measured slope or speed remains above its configured threshold.
 - **FR-006**: The widget MUST display an encouragement phrase only when high effort is detected and MUST not display encouragement continuously.
 - **FR-007**: High-effort encouragement MUST follow the bike-computer language configured in the system settings.
-- **FR-008**: While high effort remains unchanged, the widget MUST show encouragement for a short display period and refresh it every 60 seconds rather than keep one phrase continuously visible.
-- **FR-009**: The widget MUST hide encouragement and stop its refresh interval promptly when high-effort signals are no longer present.
+- **FR-008**: While high effort remains eligible, the widget MUST display each encouragement phrase for no more than 10 seconds, then remain without a phrase for at least 60 seconds before showing another. The 60-second delay MUST begin when the previous phrase is hidden.
+- **FR-009**: The widget MUST hide encouragement and reset its display and cooldown timers promptly when high-effort signals are no longer present.
 - **FR-010**: The widget MUST not infer a high-effort state from unavailable, invalid, or sensor data older than 5 seconds.
 - **FR-011**: The widget MUST not display encouragement if the slope, speed, average-speed, or effort-duration signal is unavailable and no valid high-effort state is detected.
 - **FR-014**: The widget MUST NOT use heart rate or other non-bike-computer measurements to determine, trigger, or prioritize effort encouragement.
@@ -113,7 +113,7 @@ A cyclist briefly increases speed or sustains a high-effort period for the confi
 ### Measurable Outcomes
 
 - **SC-001**: High-effort encouragement is triggered within 10 seconds of the configured effort condition being sustained.
-- **SC-002**: The widget does not produce repeated encouragement more than once per minute while the effort context remains continuously high.
+- **SC-002**: Every phrase is hidden within 10 seconds, and no new phrase appears until at least 60 seconds after the previous phrase was hidden while effort remains continuously high.
 - **SC-003**: In testing, at least 95% of valid high-effort scenarios trigger the appropriate encouragement.
 - **SC-004**: In testing, at least 95% of invalid, unavailable, or stale sensor scenarios do not trigger high-effort encouragement.
 - **SC-005**: In testing, 100% of normal-effort periods show no encouragement phrase.

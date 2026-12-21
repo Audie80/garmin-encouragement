@@ -65,6 +65,36 @@ module EffortContext {
         return "NONE";
     }
 
+    function getActivityDurationMilliseconds(timerTime as Number?, elapsedTime as Number?) as Number? {
+        if (timerTime != null && timerTime > 0) {
+            return timerTime;
+        }
+        if (elapsedTime != null && elapsedTime > 0) {
+            return elapsedTime;
+        }
+        if (timerTime != null) {
+            return timerTime;
+        }
+        return elapsedTime;
+    }
+
+    function resolveAverageSpeed(averageSpeed as Float?, elapsedDistance as Float?, timerTime as Number?, elapsedTime as Number?) as Float? {
+        if (averageSpeed != null && averageSpeed > 0.0) {
+            return averageSpeed;
+        }
+
+        var duration = getActivityDurationMilliseconds(timerTime, elapsedTime);
+        if (duration == null || duration <= 0) {
+            return null;
+        }
+
+        if (elapsedDistance == null) {
+            return averageSpeed;
+        }
+
+        return elapsedDistance / (duration / 1000.0);
+    }
+
     function evaluate(slopePercent as Float?, currentSpeed as Float?, averageSpeed as Float?, elapsedTimeSeconds as Number?) as String {
         loadProfile();
 
@@ -85,17 +115,23 @@ module EffortContext {
         var info = Activity.getActivityInfo();
         var currentSpeed = null;
         var averageSpeed = null;
+        var elapsedDistance = null;
+        var timerTime = null;
         var elapsedTime = null;
 
         if (info != null) {
             currentSpeed = info.currentSpeed;
             averageSpeed = info.averageSpeed;
+            elapsedDistance = info.elapsedDistance;
+            timerTime = info.timerTime;
             elapsedTime = info.elapsedTime;
         }
 
+        averageSpeed = resolveAverageSpeed(averageSpeed, elapsedDistance, timerTime, elapsedTime);
+        var activityDuration = getActivityDurationMilliseconds(timerTime, elapsedTime);
         var elapsedSeconds = null;
-        if (elapsedTime instanceof Number) {
-            elapsedSeconds = elapsedTime / 1000;
+        if (activityDuration instanceof Number) {
+            elapsedSeconds = activityDuration / 1000;
         }
 
         return evaluate(slopePercent, currentSpeed, averageSpeed, elapsedSeconds);

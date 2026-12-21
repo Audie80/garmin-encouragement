@@ -62,7 +62,7 @@ Rules:
 
 - `requestId`: local ephemeral identifier
 - `effortContext`: selected eligible effort context
-- `language`: configured bike-computer language
+- `language`: resolved catalog language (`fr` only for a French system language, otherwise `en`)
 - `displayLimit`: maximum supported character count
 - `startedAt`: monotonic timestamp
 
@@ -80,7 +80,7 @@ Rules:
 - `selectedAt`: monotonic timestamp
 
 Rules:
-- The selected entry must match request language and priority context.
+- The selected entry must match the resolved request language and priority context.
 - Empty, over-limit, malformed, unsupported-language, or context-mismatched text is rejected.
 - Only accepted text may enter the display state.
 - The immediately preceding phrase is excluded from selection when another matching phrase exists.

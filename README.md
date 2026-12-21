@@ -4,7 +4,7 @@
 
 Garmin Encouragement est un widget Garmin Connect IQ pour cyclistes. Il propose des encouragements locaux pendant les périodes d'effort élevé, sans modèle de langage, sans accès réseau et sans service payant.
 
-L'application utilise un catalogue statique de phrases pré-rédigées et validées. La sélection dépend du contexte d'effort détecté et de la langue configurée sur l'appareil. Les trois contextes pris en charge sont :
+L'application utilise un catalogue statique de phrases pré-rédigées et validées. Une phrase est choisie pseudo-aléatoirement parmi les entrées valides du contexte détecté et de la langue configurée sur l'appareil. Les trois contextes pris en charge sont :
 
 - `EFFORT_TIME` : effort soutenu pendant une durée configurée
 - `SLOPE` : effort élevé lié à une pente
@@ -14,7 +14,7 @@ Le catalogue contient actuellement 300 phrases :
 
 - Anglais (`en`) : 50 phrases par contexte
 - Français (`fr`) : 50 phrases par contexte
-- `en` est la langue par défaut documentée
+- Le français est utilisé lorsque la langue système est le français; l'anglais est utilisé pour l'anglais et toute autre langue système.
 
 La vitesse instantanée et la vitesse moyenne peuvent alimenter le contexte `SPEED`. La priorité des contextes est effort soutenu, pente, puis vitesse.
 
@@ -33,7 +33,7 @@ Les données d'activité restent sur l'appareil. Le widget ne transmet ni mesure
 
 ## Fonctionnement attendu
 
-Le widget sélectionne uniquement des phrases locales acceptées pour être affichées. Il doit rester discret et ne doit pas masquer les informations normales d'entraînement lorsqu'un catalogue est manquant, incompatible, non disponible ou dépourvu d'une correspondance exacte.
+Le widget sélectionne uniquement des phrases locales acceptées pour être affichées. Le catalogue français est choisi uniquement lorsque la langue système est le français; dans tous les autres cas, le catalogue anglais est utilisé. Le widget doit rester discret et ne doit pas masquer les informations normales d'entraînement lorsqu'un catalogue est manquant, incompatible, non disponible ou dépourvu d'une correspondance exacte de contexte.
 
 Les textes ne doivent contenir aucune revendication médicale ou de performance non étayée, aucun langage culpabilisant ni aucun élément fondé sur la peur.
 
@@ -87,60 +87,86 @@ openssl pkcs8 -topk8 -inform PEM -outform DER \
 
 Le fichier `*.der` est un artefact local. Ne le partagez pas et ne l'ajoutez pas au dépôt.
 
-## Construire pour Edge Explore
+## Tester manuellement l'interface du simulateur
 
-Depuis la racine du dépôt :
+Cette procédure lance le binaire de production dans le simulateur. Elle nécessite
+deux terminaux : le premier sert à compiler et à garder le simulateur ouvert; le
+second charge l'application.
+
+### Terminal 1 — compiler et lancer le simulateur
+
+Depuis la racine du dépôt, compiler le binaire de production :
 
 ```sh
 monkeyc \
   -d edgeexplore \
   -f monkey.jungle \
   -o build/offline-encouragement.prg \
-  -y build/developer-key.der \
-  -l 2
+  -y build/developer-key.der
 ```
 
-La compilation doit produire `build/offline-encouragement.prg`.
+Une fois la compilation terminée, lancer le simulateur dans le même terminal et
+le laisser ouvert :
 
-## Tester dans le simulateur
-
-### Créer une jungle de test
-
-Le fichier temporaire suivant doit exposer les sources de production et le test d'intégration :
-
-```text
-project.manifest = /chemin/absolu/vers/garmin-encouragement/manifest.xml
-base.sourcePath = /chemin/absolu/vers/garmin-encouragement/src;/chemin/absolu/vers/garmin-encouragement/tests/integration
-base.resourcePath = /chemin/absolu/vers/garmin-encouragement/resources
+```sh
+connectiq
 ```
 
-Dans ce dépôt, une copie locale peut être placée dans `build/test-monkey.jungle`.
+### Terminal 2 — charger le binaire dans le simulateur
 
-### Compiler puis lancer le test
+Dans un autre terminal, depuis la racine du dépôt, exécuter :
+
+```sh
+monkeydo build/offline-encouragement.prg edgeexplore
+```
+
+### Manipulation des menus de l'interface du simulateur
+
+Le simulateur s'ouvre dans une nouvelle fenêtre, avec un visuel du compteur Edge Explore et le widget ouvert et vide.
+
+Via le menu Settings->Language choisir la langue de l'interface, par exemple French.
+
+Via le menu simulation->Activity Data sélectionner un fichier GPX valide (avec des données de vitesse instantanée élevées).
+
+Lancer la lecture du fichier GPX.
+
+Le widget va alors afficher des phrases d'encouragement si les conditions d'effort sont remplies.
+
+## Exécuter les tests automatisés
+
+`test-monkey.jungle` inclut les sources de production ainsi que les tests unitaires
+et d'intégration. Ces tests sont distincts du lancement manuel de l'interface.
+
+Dans le premier terminal, compiler le binaire de test puis lancer le simulateur :
 
 ```sh
 monkeyc \
   -d edgeexplore \
-  -f build/test-monkey.jungle \
+  -f test-monkey.jungle \
   -t \
   -o build/offline-encouragement-test.prg \
-  -y build/developer-key.der \
-  -l 2
+  -y build/developer-key.der
 
 connectiq
+```
+
+Dans un second terminal, exécuter les tests :
+
+```sh
 monkeydo build/offline-encouragement-test.prg edgeexplore -t
 ```
 
-Le test d'intégration vérifie que :
+Les tests vérifient notamment que :
 
 - `Rez.JsonData.PhraseCatalog` peut être chargé
 - `catalogVersion` vaut `1`
 - le catalogue contient 300 phrases
+- une phrase apparaît dès le premier contexte éligible, disparaît après 10 secondes, puis le délai de 60 secondes commence
 
-### Résultat attendu
+Résultat attendu :
 
 ```text
-PASSED (passed=1, failed=0, errors=0)
+PASSED (passed=13, failed=0, errors=0)
 ```
 
 ## Valider le catalogue
@@ -169,13 +195,13 @@ console.log("catalog ok: 300 entries, en/fr x EFFORT_TIME/SLOPE/SPEED, 50 each")
 ## Scénarios hors ligne
 
 1. Désactiver l'accès réseau.
-2. Paramétrer le compteur sur `en` ou `fr`.
+2. Paramétrer le compteur sur `fr`, `en` ou une autre langue.
 3. Produire un contexte d'effort éligible.
-4. Vérifier qu'une phrase correspondante apparaît en moins de deux secondes.
+4. Vérifier qu'une phrase française apparaît pour `fr` et qu'une phrase anglaise apparaît pour `en` ou toute autre langue, en moins de deux secondes.
 5. Vérifier la priorité du contexte lorsque plusieurs signaux sont actifs.
-6. Vérifier le rafraîchissement limité à 60 secondes.
+6. Vérifier que chaque phrase disparaît après 10 secondes et que le délai de 60 secondes avant la suivante commence lorsqu'elle disparaît.
 7. Vérifier qu'une même phrase consécutive n'est pas répétée lorsqu'une alternative existe.
-8. Vérifier qu'une langue ou une correspondance absente ne provoque aucun remplacement dans une autre langue ou catégorie.
+8. Vérifier qu'une langue système autre que `fr` utilise le catalogue anglais et qu'une correspondance de contexte absente ne provoque pas de sélection dans une autre catégorie.
 
 Pour les scénarios complets, consulter [quickstart.md](specs/004-on-device-llm-encouragement/quickstart.md).
 

@@ -9,7 +9,7 @@
 
 ## Catalog Coverage
 
-The packaged catalog includes locale `en` as the default and locale `fr` as an additional supported language. Each language/context pair contains 50 entries:
+The packaged catalog includes locale `en` and locale `fr`. French is selected only when the device system language is French; English is selected for English and every other system language. Each language/context pair contains 50 entries:
 
 | Language | EFFORT_TIME | SLOPE | SPEED |
 |---|---|---|---|
@@ -42,12 +42,14 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 
 ### Context and language selection
 
-1. Set the bike-computer language to a language represented in the phrase catalog and start an active cycling workout.
+1. Set the bike-computer language to French, English, or any other system language, and start an active cycling workout.
 2. Produce an eligible high-effort context.
-3. Confirm a prewritten phrase matching the configured language and selected effort context appears within 2 seconds.
+3. Confirm a French phrase appears for French, and an English phrase appears for English or any other system language, matching the selected effort context within 2 seconds.
 4. If multiple effort signals are eligible, confirm the existing context priority is applied.
-5. Keep high effort continuously eligible and confirm the phrase refreshes no more than once per 60 seconds.
+5. Keep high effort continuously eligible; confirm each phrase disappears after 10 seconds and the next phrase does not appear until 60 seconds after the previous phrase disappeared.
 6. Confirm the immediately preceding phrase is not repeated when another matching phrase is available.
+7. Repeat the first eligible `SPEED` selection across several app launches and confirm it is not fixed to the first catalog entry.
+8. Confirm the diagnostics update during GPX playback and show the timer state, activity distance, duration, and average speed; the timer should be `ON` during active recording. When the SDK average is unavailable, verify that the displayed average is derived from activity distance and duration.
 
 ### Effort threshold configuration
 
@@ -64,11 +66,12 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 2. Repeat a matching high-effort request.
 3. Confirm phrase selection succeeds without network traffic or a paid-service configuration.
 
-### Unsupported language or context
+### Fallback language or missing context
 
-1. Set a configured language that is not represented in the catalog, or trigger a context with no matching entry.
-2. Confirm no phrase in another language or unrelated context appears.
-3. Confirm normal workout information remains available.
+1. Set a system language other than English or French.
+2. Trigger an eligible effort context and confirm an English phrase for that context appears.
+3. Trigger a context with no matching entry and confirm no phrase from an unrelated context appears.
+4. Confirm normal workout information remains available.
 
 ### Missing, incompatible, or invalid catalog
 
@@ -88,6 +91,6 @@ Test empty, over-limit, wrong-language, and wrong-context entries. Confirm each 
 
 - 100% of no-network runs select only from local resources.
 - At least 95% of eligible requests with matching catalog entries display an accepted phrase within 2 seconds.
-- 100% of displayed phrases match configured language, effort context, and display limits.
+- 100% of displayed phrases match the resolved catalog language, effort context, and display limits.
 - 100% of missing, incompatible, no-match, and invalid catalog scenarios keep unsuitable text hidden and preserve normal workout information.
 - Package and runtime resource use remain within the Edge Explore's supported limits.

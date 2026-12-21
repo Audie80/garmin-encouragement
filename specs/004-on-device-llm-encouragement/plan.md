@@ -4,7 +4,7 @@
 
 ## Summary
 
-Add a local, context-aware phrase catalog to the Garmin Connect IQ widget. The app packages reviewed, prewritten encouragement phrases and selects a matching phrase using the current effort context and configured language. It performs no language-model inference and requires no network or paid service.
+Add a local, context-aware phrase catalog to the Garmin Connect IQ widget. The app packages reviewed, prewritten encouragement phrases and selects a matching phrase using the current effort context and resolved catalog language: French only for a French system language, English otherwise. It performs no language-model inference and requires no network or paid service.
 
 The original LLM feasibility investigation is complete: the official Connect IQ SDK 9.3.1 does not document an on-device LLM runtime, while static JSON resources are supported on the target API profile. The implementation therefore uses the supported static-resource mechanism and verifies package, memory, and selection performance on the Edge Explore.
 
@@ -24,9 +24,9 @@ The original LLM feasibility investigation is complete: the official Connect IQ 
 
 **Performance Goals**: At least 95% of eligible requests with a matching phrase display an accepted result within 2 seconds; selection must not block normal widget drawing
 
-**Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, configured language, contextual eligibility, 60-second refresh behavior, and locally stored configurable effort profiles. Eligible effort signals are bike-computer slope percentage, current or average speed, and effort duration only; heart rate is excluded.
+**Constraints**: Offline operation, no personal activity transmission, limited memory/storage/CPU/battery, supported display length, resolved catalog language (French for French system settings and English otherwise), contextual eligibility, 10-second phrase display followed by a 60-second cooldown starting when the phrase is hidden, and locally stored configurable effort profiles. Eligible effort signals are bike-computer slope percentage, current or average speed, and effort duration only; heart rate is excluded.
 
-**Scale/Scope**: One packaged phrase catalog, one deterministic selector, effort-context input, and phrase validation before display
+**Scale/Scope**: One packaged phrase catalog, one pseudo-random selector constrained by exact language/context matches, effort-context input, and phrase validation before display
 
 ## Constitution Check
 
@@ -35,8 +35,8 @@ The original LLM feasibility investigation is complete: the official Connect IQ 
 - I. User-Centered Encouragement: Pass. Phrases are curated, context-matched, and constrained to supportive content.
 - II. Privacy and Data Minimization: Pass. The catalog is static; activity context remains local and is not persisted.
 - III. Correctness and Testable Behavior: Pass in plan. Focused tests cover selection, validation, no-match, and failure paths.
-- IV. Reliable and Accessible Integration: Pass. Missing, invalid, or unsupported catalog entries result in no phrase and leave the workout screen usable.
-- V. Simplicity and Maintainability: Pass. A static catalog and deterministic selector replace an unsupported inference dependency.
+- IV. Reliable and Accessible Integration: Pass. Missing or invalid catalog entries result in no phrase and leave the workout screen usable; unsupported system languages resolve to the English catalog.
+- V. Simplicity and Maintainability: Pass. A static catalog and lightweight pseudo-random selection replace an unsupported inference dependency.
 - VI. Garmin Connect IQ Compliance: Pass in design. The target uses documented Connect IQ APIs and static JSON resources available at API level 3.1.
 
 ## Post-Design Constitution Re-check
