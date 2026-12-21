@@ -1,3 +1,4 @@
+import Toybox.Activity;
 import Toybox.Lang;
 import Toybox.Test;
 
@@ -49,6 +50,60 @@ function testEffortContextBikeComputerSignals(logger as Test.Logger) as Boolean 
         return false;
     }
 
+    return true;
+}
+
+(:test)
+function testActivityDurationAndAverageSpeedFallbacks(logger as Test.Logger) as Boolean {
+    var duration = EffortContext.getActivityDurationMilliseconds(120000, 180000);
+    if (duration != 120000) {
+        logger.error("Activity duration did not prefer the active timer");
+        return false;
+    }
+
+    duration = EffortContext.getActivityDurationMilliseconds(0, 180000);
+    if (duration != 180000) {
+        logger.error("Activity duration did not fall back to elapsed time");
+        return false;
+    }
+
+    var averageSpeed = EffortContext.resolveAverageSpeed(8.5, 720.0, 120000, 180000);
+    if (averageSpeed != 8.5) {
+        logger.error("Available SDK average speed was not preserved");
+        return false;
+    }
+
+    averageSpeed = EffortContext.resolveAverageSpeed(null, 720.0, 120000, null);
+    if (averageSpeed == null || averageSpeed != 6.0) {
+        logger.error("Average speed was not derived from distance and active timer");
+        return false;
+    }
+
+    averageSpeed = EffortContext.resolveAverageSpeed(null, null, null, null);
+    if (averageSpeed != null) {
+        logger.error("Average speed was invented without distance or time data");
+        return false;
+    }
+
+    averageSpeed = EffortContext.resolveAverageSpeed(0.0, null, 0, 0);
+    if (averageSpeed != null) {
+        logger.error("Zero average speed without an active duration was treated as available");
+        return false;
+    }
+
+    return true;
+}
+
+(:test)
+function testActivityTimerStateLabels(logger as Test.Logger) as Boolean {
+    if (!Widget.getActivityTimerStateText(Activity.TIMER_STATE_ON).equals("ON")) {
+        logger.error("Running activity timer was not identified");
+        return false;
+    }
+    if (!Widget.getActivityTimerStateText(Activity.TIMER_STATE_OFF).equals("OFF")) {
+        logger.error("Inactive activity timer was not identified");
+        return false;
+    }
     return true;
 }
 

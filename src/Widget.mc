@@ -8,6 +8,7 @@ import Toybox.WatchUi;
 module Widget {
     const PHRASE_DISPLAY_DURATION_MS = 10000;
     const PHRASE_COOLDOWN_MS = 60000;
+    const ACTIVITY_REFRESH_INTERVAL_MS = 1000;
 
     function shouldHidePhrase(now as Number, phraseShownAt as Number) as Boolean {
         return now - phraseShownAt >= PHRASE_DISPLAY_DURATION_MS;
@@ -45,6 +46,22 @@ module Widget {
         }
         return "en";
     }
+
+    function getActivityTimerStateText(timerState) as String {
+        if (timerState == Activity.TIMER_STATE_ON) {
+            return "ON";
+        }
+        if (timerState == Activity.TIMER_STATE_PAUSED) {
+            return "PAUSED";
+        }
+        if (timerState == Activity.TIMER_STATE_STOPPED) {
+            return "STOPPED";
+        }
+        if (timerState == Activity.TIMER_STATE_OFF) {
+            return "OFF";
+        }
+        return "--";
+    }
 }
 
 class EncouragementView extends WatchUi.View {
@@ -53,10 +70,24 @@ class EncouragementView extends WatchUi.View {
     private var _phraseShownAt as Number? = null;
     private var _previousPhraseHiddenAt as Number? = null;
     private var _phraseTimer as Timer.Timer;
+    private var _activityRefreshTimer as Timer.Timer;
 
     public function initialize() {
         View.initialize();
         _phraseTimer = new Timer.Timer();
+        _activityRefreshTimer = new Timer.Timer();
+    }
+
+    public function onShow() as Void {
+        _activityRefreshTimer.start(
+            method(:onActivityRefreshTimer),
+            Widget.ACTIVITY_REFRESH_INTERVAL_MS,
+            true
+        );
+    }
+
+    public function onHide() as Void {
+        _activityRefreshTimer.stop();
     }
 
     public function onUpdate(dc as Dc) as Void {
@@ -85,37 +116,67 @@ class EncouragementView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
+    public function onActivityRefreshTimer() as Void {
+        WatchUi.requestUpdate();
+    }
+
     private function drawActivityDiagnostics(dc as Dc) as Void {
         var currentSpeedText = "--";
         var averageSpeedText = "--";
         var elapsedTimeText = "--";
+        var timerStateText = "--";
+        var elapsedDistanceText = "--";
 
         var info = Activity.getActivityInfo();
         if (info != null) {
             if (info.currentSpeed != null) {
                 currentSpeedText = info.currentSpeed.toString();
             }
-            if (info.averageSpeed != null) {
-                averageSpeedText = info.averageSpeed.toString();
+            if (info.timerState != null) {
+                timerStateText = Widget.getActivityTimerStateText(info.timerState);
             }
-            if (info.elapsedTime instanceof Number) {
-                elapsedTimeText = (info.elapsedTime / 1000).toString();
+            var averageSpeed = EffortContext.resolveAverageSpeed(
+                info.averageSpeed,
+                info.elapsedDistance,
+                info.timerTime,
+                info.elapsedTime
+            );
+            if (averageSpeed != null) {
+                averageSpeedText = averageSpeed.toString();
+            }
+            var activityDuration = EffortContext.getActivityDurationMilliseconds(
+                info.timerTime,
+                info.elapsedTime
+            );
+            if (activityDuration instanceof Number
+                && (activityDuration > 0 || info.timerState == Activity.TIMER_STATE_ON)) {
+                elapsedTimeText = (activityDuration / 1000).toString();
+            }
+            if (info.elapsedDistance != null) {
+                elapsedDistanceText = info.elapsedDistance.toString();
             }
         }
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_WHITE);
         dc.drawText(
             4,
-            dc.getHeight() - 24,
+            dc.getHeight() - 36,
             Graphics.FONT_XTINY,
             "Now " + currentSpeedText + " m/s  Avg " + averageSpeedText + " m/s",
             Graphics.TEXT_JUSTIFY_LEFT
         );
         dc.drawText(
             4,
+            dc.getHeight() - 24,
+            Graphics.FONT_XTINY,
+            "Time " + elapsedTimeText + "s  Timer " + timerStateText,
+            Graphics.TEXT_JUSTIFY_LEFT
+        );
+        dc.drawText(
+            4,
             dc.getHeight() - 12,
             Graphics.FONT_XTINY,
-            "Time " + elapsedTimeText + "s  Context " + EffortContext.priorityContext,
+            "Dist " + elapsedDistanceText + "m  Context " + EffortContext.priorityContext,
             Graphics.TEXT_JUSTIFY_LEFT
         );
     }

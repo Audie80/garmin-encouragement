@@ -49,6 +49,7 @@ The test must confirm that `Rez.JsonData.PhraseCatalog` loads, has catalog versi
 5. Keep high effort continuously eligible; confirm each phrase disappears after 10 seconds and the next phrase does not appear until 60 seconds after the previous phrase disappeared.
 6. Confirm the immediately preceding phrase is not repeated when another matching phrase is available.
 7. Repeat the first eligible `SPEED` selection across several app launches and confirm it is not fixed to the first catalog entry.
+8. Confirm the diagnostics update during GPX playback and show the timer state, activity distance, duration, and average speed; the timer should be `ON` during active recording. When the SDK average is unavailable, verify that the displayed average is derived from activity distance and duration.
 
 ### Effort threshold configuration
 
