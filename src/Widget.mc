@@ -35,6 +35,16 @@ module Widget {
         }
         return "SHOW";
     }
+
+    function getCatalogLanguage(systemLanguage) as String? {
+        if (systemLanguage == System.LANGUAGE_FRE) {
+            return "fr";
+        }
+        if (systemLanguage == System.LANGUAGE_ENG) {
+            return "en";
+        }
+        return null;
+    }
 }
 
 class EncouragementView extends WatchUi.View {
@@ -141,6 +151,11 @@ class EncouragementView extends WatchUi.View {
         }
 
         var language = getConfiguredLanguage();
+        if (language == null) {
+            _phrase = null;
+            return;
+        }
+
         var requestId = now.toString();
         EncouragementCatalog.createSelectionRequest(requestId, context, language, 48);
 
@@ -170,12 +185,7 @@ class EncouragementView extends WatchUi.View {
         _phraseTimer.start(method(:onPhraseTimer), Widget.PHRASE_DISPLAY_DURATION_MS, false);
     }
 
-    private function getConfiguredLanguage() as String {
-        var settings = System.getDeviceSettings();
-        var systemLanguage = settings.systemLanguage.toString().toLower();
-        if (systemLanguage.find("fr") != null) {
-            return "fr";
-        }
-        return "en";
+    private function getConfiguredLanguage() as String? {
+        return Widget.getCatalogLanguage(System.getDeviceSettings().systemLanguage);
     }
 }

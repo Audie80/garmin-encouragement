@@ -1,5 +1,28 @@
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.Test;
+
+(:test)
+function testConfiguredCatalogLanguage(logger as Test.Logger) as Boolean {
+    var french = Widget.getCatalogLanguage(System.LANGUAGE_FRE);
+    if (french == null || !french.equals("fr")) {
+        logger.error("French system language was not mapped to the French catalog");
+        return false;
+    }
+
+    var english = Widget.getCatalogLanguage(System.LANGUAGE_ENG);
+    if (english == null || !english.equals("en")) {
+        logger.error("English system language was not mapped to the English catalog");
+        return false;
+    }
+
+    if (Widget.getCatalogLanguage(System.LANGUAGE_DEU) != null) {
+        logger.error("Unsupported system language incorrectly fell back to a catalog");
+        return false;
+    }
+
+    return true;
+}
 
 (:test)
 function testCatalogSelectionAndPriority(logger as Test.Logger) as Boolean {
