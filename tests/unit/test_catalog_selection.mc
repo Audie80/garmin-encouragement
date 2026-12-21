@@ -16,8 +16,15 @@ function testConfiguredCatalogLanguage(logger as Test.Logger) as Boolean {
         return false;
     }
 
-    if (Widget.getCatalogLanguage(System.LANGUAGE_DEU) != null) {
-        logger.error("Unsupported system language incorrectly fell back to a catalog");
+    var fallbackLanguage = Widget.getCatalogLanguage(System.LANGUAGE_DEU);
+    if (fallbackLanguage == null || !fallbackLanguage.equals("en")) {
+        logger.error("Unsupported system language did not fall back to the English catalog");
+        return false;
+    }
+
+    var fallbackPhrase = EncouragementCatalog.selectPhrase(fallbackLanguage, "EFFORT_TIME", null, 48);
+    if (fallbackPhrase == null || !(fallbackPhrase["language"] as String).equals("en")) {
+        logger.error("Unsupported system language did not select an English phrase");
         return false;
     }
 

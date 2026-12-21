@@ -34,13 +34,13 @@
 
 ## Phase 3: User Story 1 - Receive Contextual Encouragement Offline (Priority: P1) MVP
 
-**Goal**: Select and display an accepted prewritten phrase for the current high-effort context and configured language, without network access.
+**Goal**: Select and display an accepted prewritten phrase for the current high-effort context and resolved catalog language (French for a French system language, English otherwise), without network access.
 
 **Independent Test**: Disable network access, trigger an eligible high-effort context, and verify that a matching local phrase appears within 2 seconds without interrupting workout information.
 
 ### Tests for User Story 1
 
-- [X] T011 [P] [US1] Add unit tests for catalog selection, context priority, configured language, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
+- [X] T011 [P] [US1] Add unit tests for catalog selection, context priority, system-language mapping with English fallback, and non-repeating refresh in `tests/unit/test_catalog_selection.mc`
 - [X] T012 [P] [US1] Add an offline integration test for high-effort phrase selection in `tests/integration/test_local_phrase_selection.mc`
 
 ### Implementation for User Story 1
@@ -78,7 +78,7 @@
 
 **Goal**: Suppress invalid, unavailable, or mismatched phrases while keeping workout information usable.
 
-**Independent Test**: Simulate an unavailable or incompatible catalog, unsupported language, no matching entry, malformed text, and effort ending before display; verify no unsuitable phrase appears.
+**Independent Test**: Simulate an unavailable or incompatible catalog, unsupported system language, no matching context entry, malformed text, and effort ending before display; verify English fallback for unsupported system languages and no unsuitable phrase otherwise.
 
 ### Tests for User Story 3
 

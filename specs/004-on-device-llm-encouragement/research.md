@@ -19,7 +19,7 @@
 
 **Decision**: Store curated phrases as read-only entries indexed by language and eligible effort context. Select a pseudo-random valid entry from the exact language/context matches, seeding the SDK random generator once per app process with the current system timer. Exclude the immediately previous phrase when another valid match exists. Determine effort context using bike-computer slope percentage, current or average speed, and effort duration; apply effort-time priority, then slope, then speed.
 
-**Rationale**: Pseudo-random selection varies the first phrase across app launches while remaining lightweight and testable; it does not misrepresent phrase lookup as language-model generation. Heart-rate data is intentionally outside the effort source model. If a match is unavailable, the widget must remain unobtrusive rather than use an unrelated phrase.
+**Rationale**: Pseudo-random selection varies the first phrase across app launches while remaining lightweight and testable; it does not misrepresent phrase lookup as language-model generation. French is selected only for a French system language, with English as the fallback for all other system languages. Heart-rate data is intentionally outside the effort source model. If a match is unavailable for the resolved language and context, the widget must remain unobtrusive rather than use an unrelated context.
 
 ## Decision: Phrase validation
 

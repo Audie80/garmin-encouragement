@@ -20,7 +20,7 @@ This contract is internal to the widget. It reads a packaged local resource; the
 
 **Input**:
 - Eligible effort priority context
-- Configured bike-computer language
+- Resolved catalog language (`fr` only for a French system language, otherwise `en`)
 - Maximum display length
 - Current monotonic timestamp
 
@@ -37,7 +37,7 @@ This contract is internal to the widget. It reads a packaged local resource; the
 - `UNAVAILABLE`
 
 **Required behavior**:
-- Select only a prewritten phrase with an exact language and context match.
+- Select only a prewritten phrase with an exact resolved-language and context match.
 - Complete within the 2-second request budget.
 - Abort if high effort ends before the phrase is valid for display.
 - Return accepted text only to the display layer.

@@ -14,7 +14,7 @@ Le catalogue contient actuellement 300 phrases :
 
 - Anglais (`en`) : 50 phrases par contexte
 - Français (`fr`) : 50 phrases par contexte
-- `en` est la langue par défaut documentée
+- Le français est utilisé lorsque la langue système est le français; l'anglais est utilisé pour l'anglais et toute autre langue système.
 
 La vitesse instantanée et la vitesse moyenne peuvent alimenter le contexte `SPEED`. La priorité des contextes est effort soutenu, pente, puis vitesse.
 
@@ -33,7 +33,7 @@ Les données d'activité restent sur l'appareil. Le widget ne transmet ni mesure
 
 ## Fonctionnement attendu
 
-Le widget sélectionne uniquement des phrases locales acceptées pour être affichées. Il doit rester discret et ne doit pas masquer les informations normales d'entraînement lorsqu'un catalogue est manquant, incompatible, non disponible ou dépourvu d'une correspondance exacte.
+Le widget sélectionne uniquement des phrases locales acceptées pour être affichées. Le catalogue français est choisi uniquement lorsque la langue système est le français; dans tous les autres cas, le catalogue anglais est utilisé. Le widget doit rester discret et ne doit pas masquer les informations normales d'entraînement lorsqu'un catalogue est manquant, incompatible, non disponible ou dépourvu d'une correspondance exacte de contexte.
 
 Les textes ne doivent contenir aucune revendication médicale ou de performance non étayée, aucun langage culpabilisant ni aucun élément fondé sur la peur.
 
@@ -161,13 +161,13 @@ console.log("catalog ok: 300 entries, en/fr x EFFORT_TIME/SLOPE/SPEED, 50 each")
 ## Scénarios hors ligne
 
 1. Désactiver l'accès réseau.
-2. Paramétrer le compteur sur `en` ou `fr`.
+2. Paramétrer le compteur sur `fr`, `en` ou une autre langue.
 3. Produire un contexte d'effort éligible.
-4. Vérifier qu'une phrase correspondante apparaît en moins de deux secondes.
+4. Vérifier qu'une phrase française apparaît pour `fr` et qu'une phrase anglaise apparaît pour `en` ou toute autre langue, en moins de deux secondes.
 5. Vérifier la priorité du contexte lorsque plusieurs signaux sont actifs.
 6. Vérifier que chaque phrase disparaît après 10 secondes et que le délai de 60 secondes avant la suivante commence lorsqu'elle disparaît.
 7. Vérifier qu'une même phrase consécutive n'est pas répétée lorsqu'une alternative existe.
-8. Vérifier qu'une langue ou une correspondance absente ne provoque aucun remplacement dans une autre langue ou catégorie.
+8. Vérifier qu'une langue système autre que `fr` utilise le catalogue anglais et qu'une correspondance de contexte absente ne provoque pas de sélection dans une autre catégorie.
 
 Pour les scénarios complets, consulter [quickstart.md](specs/004-on-device-llm-encouragement/quickstart.md).
 

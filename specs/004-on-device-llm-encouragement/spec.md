@@ -19,17 +19,17 @@
 
 ### User Story 1 - Receive Contextual Encouragement Offline (Priority: P1)
 
-A cyclist receives a short, supportive phrase selected from a phrase library packaged with the Garmin bike-computer application. The phrase is selected locally for the current eligible effort and the computer's configured language.
+A cyclist receives a short, supportive phrase selected from a phrase library packaged with the Garmin bike-computer application. The phrase is selected locally for the current eligible effort and resolved catalog language: French for a French system language and English otherwise.
 
 **Why this priority**: Immediate, context-appropriate encouragement is the defining user benefit, and it must work without network access.
 
-**Independent Test**: Disable network access, trigger an eligible high-effort context, and verify that a suitable packaged phrase in the configured language appears without interrupting workout information.
+**Independent Test**: Disable network access, trigger an eligible high-effort context, and verify that a suitable packaged phrase in the resolved catalog language appears without interrupting workout information.
 
 **Acceptance Scenarios**:
 
 1. **Given** a compatible bike computer has the application installed and high effort is detected, **When** an encouragement is due, **Then** a matching prewritten phrase is selected from the on-device library.
 2. **Given** the bike computer has no internet connection, **When** a phrase is selected, **Then** the feature remains available without contacting an external service.
-3. **Given** a phrase is displayed, **When** it is checked, **Then** it matches the configured language and eligible effort context and fits the supported display length.
+3. **Given** a phrase is displayed, **When** it is checked, **Then** it matches the resolved catalog language and eligible effort context and fits the supported display length.
 4. **Given** high effort remains eligible, **When** a phrase has been displayed for 10 seconds and then hidden for 60 seconds, **Then** the next matching phrase may appear without repeating the immediately preceding phrase when another matching phrase is available.
 5. **Given** multiple valid phrases match the first eligible effort context, **When** the first phrase is selected after app startup, **Then** selection is pseudo-random rather than fixed to the first catalog entry.
 
@@ -48,22 +48,23 @@ A cyclist uses the offline phrase library without a subscription, per-request ch
 
 ### User Story 3 - Continue Safely When No Phrase Is Available (Priority: P3)
 
-A cyclist has an unsupported language, missing or invalid phrase library, or no phrase matching the current effort. The widget avoids showing unsuitable text and remains unobtrusive.
+A cyclist has a language other than English or French, a missing or invalid phrase library, or no phrase matching the current effort. The widget uses the English catalog for other system languages, avoids showing unsuitable text, and remains unobtrusive when a phrase cannot be selected.
 
 **Why this priority**: A graceful empty state protects the rider from confusing output and preserves limited attention during a ride.
 
-**Independent Test**: Simulate an unavailable or invalid library and a language/context with no matching phrase, then verify that no unsuitable text appears and normal workout information remains usable.
+**Independent Test**: Simulate an unavailable or invalid library, an unsupported system language, and a context with no matching phrase; verify English fallback for unsupported system languages, no unsuitable text, and continued access to normal workout information.
 
 **Acceptance Scenarios**:
 
 1. **Given** the phrase library cannot be loaded or is incompatible, **When** encouragement is requested, **Then** no phrase is displayed and the widget remains usable.
-2. **Given** no phrase is available for the configured language and current effort context, **When** encouragement is requested, **Then** the application does not substitute a phrase in another language or from an unrelated context.
-3. **Given** a phrase is empty, too long, malformed, or fails the supportive-content requirements, **When** it is evaluated for display, **Then** it is rejected rather than shown.
-4. **Given** a later request has a valid matching phrase available, **When** it becomes due, **Then** the widget can resume displaying local encouragement.
+2. **Given** the device language is neither English nor French, **When** encouragement is requested, **Then** the application selects an English phrase for the current effort context when available.
+3. **Given** no phrase is available for the resolved catalog language and current effort context, **When** encouragement is requested, **Then** the application does not substitute a phrase from an unrelated context.
+4. **Given** a phrase is empty, too long, malformed, or fails the supportive-content requirements, **When** it is evaluated for display, **Then** it is rejected rather than shown.
+5. **Given** a later request has a valid matching phrase available, **When** it becomes due, **Then** the widget can resume displaying local encouragement.
 
 ### Edge Cases
 
-- What happens when the configured language has no packaged phrase catalog?
+- What happens when the configured system language has no packaged phrase catalog?
 - What happens when no phrase matches the selected high-effort context?
 - How does the widget behave if the library is missing, corrupted, or incompatible?
 - What happens when a phrase is empty, too long for the display, or malformed?
@@ -76,9 +77,9 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 ### Functional Requirements
 
 - **FR-001**: The application MUST include a curated library of prewritten encouragement phrases as local application resources; it MUST NOT require or claim language-model generation.
-- **FR-002**: The application MUST select a phrase on the bike computer using the current eligible effort context and the language configured in the bike-computer settings.
+- **FR-002**: The application MUST select a phrase on the bike computer using the current eligible effort context and the resolved catalog language.
 - **FR-003**: The application MUST select or display encouragement only during eligible high-intensity efforts, in accordance with the contextual effort requirements.
-- **FR-004**: A displayed phrase MUST match the configured language, the selected effort context, and the supported display length.
+- **FR-004**: A displayed phrase MUST match the resolved catalog language, the selected effort context, and the supported display length.
 - **FR-005**: The application MUST use only local resources and MUST NOT require an internet connection, external inference service, subscription, or per-request fee.
 - **FR-006**: The application MUST reject empty, malformed, over-limit, wrong-language, or context-mismatched phrases before display.
 - **FR-007**: Every packaged phrase MUST be supportive and MUST NOT contain unsupported medical, health, or performance claims, shaming, or fear-based language.
@@ -96,7 +97,8 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - **FR-019**: Configurable current-speed and average-speed thresholds MUST use the bike-computer configured speed unit and positive values. Predefined profile values of 20, 25, and 30 km/h MUST be converted to the configured unit before use. Average speed MUST be the bike-computer value for the entire current ride, without a shorter moving window.
 - **FR-020**: Effort threshold settings MUST be stored locally and remain available offline without an account or network service.
 - **FR-021**: Threshold settings SHOULD be editable only while stopped or outside active workout mode.
-- **FR-022**: The application MUST select a pseudo-random phrase from the valid entries matching the configured language and effort context, so the first phrase is not fixed to catalog order. It MUST avoid the immediately preceding phrase when another valid match exists.
+- **FR-022**: The application MUST select a pseudo-random phrase from the valid entries matching the resolved catalog language and effort context, so the first phrase is not fixed to catalog order. It MUST avoid the immediately preceding phrase when another valid match exists.
+- **FR-023**: The application MUST use the French catalog only when the device system language is French, and MUST use the English catalog for English and all other system languages.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -111,8 +113,8 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 
 - **SC-001**: In 100% of tested no-network scenarios on the supported device, phrase selection works without contacting an external service.
 - **SC-002**: At least 95% of eligible requests with a matching catalog entry display an acceptable phrase within 2 seconds.
-- **SC-003**: 100% of displayed phrases match the configured language, selected effort context, and supported display length.
-- **SC-004**: 100% of tested missing-library, unsupported-language, no-match, or invalid-phrase scenarios avoid displaying unsuitable text while preserving access to workout information.
+- **SC-003**: 100% of displayed phrases match the resolved catalog language, selected effort context, and supported display length.
+- **SC-004**: 100% of tested missing-library, no-match, or invalid-phrase scenarios avoid displaying unsuitable text while preserving access to workout information; unsupported system languages use English phrases when a matching context entry exists.
 - **SC-005**: Users can use the feature without a subscription, per-request charge, or paid service.
 - **SC-006**: The phrase catalog and selection remain within the supported device memory and package constraints.
 
@@ -130,8 +132,8 @@ A cyclist has an unsupported language, missing or invalid phrase library, or no 
 - The default effort profile is `standard`; its defaults are 60 seconds of sustained effort, 5% slope, and 25 km/h for both current-speed and whole-ride average-speed thresholds.
 - Threshold preferences are local application properties and are not transmitted or persisted as personal activity history. Average-speed eligibility uses the whole-ride average supplied by the bike computer.
 - Phrases are included in the application package as static local resources; phrase selection is pseudo-random among valid exact matches and does not involve inference.
-- Only languages with a packaged catalog are supported. If the configured language is not packaged, the widget displays no encouragement rather than falling back to another language.
+- The French catalog is selected only for a French system language. English is the default catalog for English and all other system languages.
 - The contextual effort specification defines eligibility, context priority, and refresh interval.
 - Catalog entries are reviewed as supportive content before packaging and checked at runtime for structural, language, context, and display constraints.
 - If acceptable local selection is unavailable, the widget remains unobtrusive and does not substitute remotely generated text.
-- Phrase choice is pseudo-random within the exact valid language/context matches; effort eligibility, context priority, and phrase validation remain rule-based.
+- Phrase choice is pseudo-random within exact valid resolved-language/context matches; effort eligibility, context priority, and phrase validation remain rule-based.

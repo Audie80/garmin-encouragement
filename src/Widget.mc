@@ -43,7 +43,7 @@ module Widget {
         if (systemLanguage == System.LANGUAGE_ENG) {
             return "en";
         }
-        return null;
+        return "en";
     }
 }
 
