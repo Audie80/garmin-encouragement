@@ -1,3 +1,0 @@
-project.manifest = manifest-simulator-test.xml
-base.sourcePath = src;tests/simulator
-base.resourcePath = resources
